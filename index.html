@@ -1,0 +1,2167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rehearsal Room</title>
+<meta name="description" content="A daily practice room for speaking clearly, contributing in meetings, and connecting with people.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+:root{
+  --paper:#EDEBE6;
+  --card:#F8F7F3;
+  --card-2:#E4E1D9;
+  --ink:#1A1F23;
+  --ink-2:#4B535A;
+  --ink-3:#7A828A;
+  --rule:#D5D1C6;
+  --rule-2:#C2BDAF;
+  --accent:#0E5C55;
+  --accent-ink:#0A423D;
+  --accent-soft:#D2E4E0;
+  --flag:#B4551F;
+  --flag-soft:#F4DECD;
+  --good:#3B7147;
+  --good-soft:#D6E5D8;
+  --warn:#8E6A12;
+  --warn-soft:#EFE3C2;
+  --crit:#9E3527;
+  --crit-soft:#F2D8D3;
+  --shadow:0 1px 0 rgba(26,31,35,.05), 0 6px 22px -14px rgba(26,31,35,.35);
+  --radius:4px;
+  --rail:236px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#13171A;
+    --card:#1B2126;
+    --card-2:#242B31;
+    --ink:#E9E7E1;
+    --ink-2:#AAB2B7;
+    --ink-3:#7C858B;
+    --rule:#2C343A;
+    --rule-2:#3C464D;
+    --accent:#5FBFAE;
+    --accent-ink:#8FD8CA;
+    --accent-soft:#123A35;
+    --flag:#E28C55;
+    --flag-soft:#3B2517;
+    --good:#72B681;
+    --good-soft:#1C3323;
+    --warn:#D0A93F;
+    --warn-soft:#33290F;
+    --crit:#E0705B;
+    --crit-soft:#3A1E19;
+    --shadow:0 1px 0 rgba(0,0,0,.25), 0 8px 26px -16px rgba(0,0,0,.9);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#13171A;
+  --card:#1B2126;
+  --card-2:#242B31;
+  --ink:#E9E7E1;
+  --ink-2:#AAB2B7;
+  --ink-3:#7C858B;
+  --rule:#2C343A;
+  --rule-2:#3C464D;
+  --accent:#5FBFAE;
+  --accent-ink:#8FD8CA;
+  --accent-soft:#123A35;
+  --flag:#E28C55;
+  --flag-soft:#3B2517;
+  --good:#72B681;
+  --good-soft:#1C3323;
+  --warn:#D0A93F;
+  --warn-soft:#33290F;
+  --crit:#E0705B;
+  --crit-soft:#3A1E19;
+  --shadow:0 1px 0 rgba(0,0,0,.25), 0 8px 26px -16px rgba(0,0,0,.9);
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Karla","Helvetica Neue",Arial,sans-serif;
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:"Fraunces",Georgia,"Times New Roman",serif;font-weight:600;margin:0;text-wrap:balance;line-height:1.15}
+p{margin:0}
+button{font:inherit;color:inherit}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
+.eyebrow{
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);
+}
+
+/* ---------- shell ---------- */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  display:flex;align-items:center;gap:16px;
+  padding:10px 20px;
+  background:var(--paper);
+  border-bottom:1px solid var(--rule);
+}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
+.brand-mark{
+  width:26px;height:26px;flex:none;border:1px solid var(--rule-2);border-radius:50%;
+  display:grid;place-items:center;background:var(--card);
+}
+.brand-mark span{display:block;width:2px;height:11px;background:var(--accent);border-radius:2px;
+  box-shadow:-5px 0 0 -0.5px var(--accent), 5px 0 0 -0.5px var(--accent), -10px 0 0 -1px var(--rule-2), 10px 0 0 -1px var(--rule-2)}
+.brand-name{font-family:"Fraunces",Georgia,serif;font-size:18px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.brand-sub{color:var(--ink-3);font-size:12.5px;white-space:nowrap}
+@media (max-width:720px){.brand-sub{display:none}}
+
+.stat-strip{display:flex;align-items:center;gap:8px}
+.chip{
+  display:inline-flex;align-items:baseline;gap:6px;
+  padding:4px 9px;border:1px solid var(--rule);border-radius:999px;background:var(--card);
+  font-size:12px;color:var(--ink-2);white-space:nowrap;
+}
+.chip b{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500}
+.chip.is-live{border-color:var(--flag);color:var(--flag)}
+.chip.is-live b{color:var(--flag)}
+@media (max-width:820px){.chip.opt{display:none}}
+
+.icon-btn{
+  width:32px;height:32px;flex:none;display:grid;place-items:center;
+  border:1px solid var(--rule);border-radius:var(--radius);background:var(--card);
+  cursor:pointer;color:var(--ink-2);
+}
+.icon-btn:hover{border-color:var(--rule-2);color:var(--ink)}
+
+.shell{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);align-items:start}
+@media (max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- rail ---------- */
+.rail{
+  position:sticky;top:47px;
+  height:calc(100vh - 47px);
+  overflow-y:auto;
+  padding:18px 12px 28px;
+  border-right:1px solid var(--rule);
+  display:flex;flex-direction:column;gap:2px;
+}
+.rail-head{padding:0 8px 8px}
+.nav-item{
+  display:block;width:100%;text-align:left;
+  padding:9px 10px;border:1px solid transparent;border-radius:var(--radius);
+  background:none;cursor:pointer;
+}
+.nav-item:hover{background:var(--card)}
+.nav-item[aria-current="true"]{background:var(--card);border-color:var(--rule);box-shadow:var(--shadow)}
+.nav-item[aria-current="true"] .nav-title{color:var(--accent)}
+.nav-row{display:flex;align-items:center;gap:8px}
+.nav-num{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--ink-3)}
+.nav-title{font-weight:600;font-size:14.5px;letter-spacing:-.005em}
+.nav-desc{font-size:12px;color:var(--ink-3);margin-top:1px;line-height:1.35}
+.rail-foot{margin-top:auto;padding:14px 10px 0;border-top:1px solid var(--rule);font-size:12px;color:var(--ink-3);line-height:1.45}
+
+@media (max-width:900px){
+  .rail{
+    position:static;height:auto;overflow-x:auto;overflow-y:hidden;
+    flex-direction:row;gap:6px;padding:10px 14px;
+    border-right:0;border-bottom:1px solid var(--rule);
+    scrollbar-width:none;
+  }
+  .rail::-webkit-scrollbar{display:none}
+  .rail-head,.rail-foot,.nav-desc{display:none}
+  .nav-item{width:auto;white-space:nowrap;padding:7px 12px;border-color:var(--rule);border-radius:999px}
+}
+
+/* ---------- main ---------- */
+.stage{padding:28px 32px 96px;max-width:1120px}
+@media (max-width:640px){.stage{padding:20px 16px 80px}}
+.view{display:none;flex-direction:column;gap:22px}
+.view.is-on{display:flex}
+
+.page-head{display:flex;flex-direction:column;gap:8px;max-width:64ch}
+.page-head h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.02em}
+.page-head p{color:var(--ink-2);font-size:16px}
+
+.card{
+  background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:20px;display:flex;flex-direction:column;gap:14px;
+}
+.card-head{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.card-head h2{font-size:20px;letter-spacing:-.01em}
+.card-head h3{font-size:17px;letter-spacing:-.01em}
+.card-head .spacer{margin-left:auto}
+.hr{height:1px;background:var(--rule);border:0;margin:0}
+
+.grid{display:grid;gap:16px}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.grid-4{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* ---------- controls ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:8px 14px;border-radius:var(--radius);border:1px solid var(--rule-2);
+  background:var(--card);cursor:pointer;font-size:14px;font-weight:500;
+}
+.btn:hover{border-color:var(--ink-3)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .btn-primary,
+:root:not([data-theme="light"]) .btn-primary{color:#0C1518}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .btn-primary{color:#fff}}
+.btn-primary:hover{filter:brightness(1.06);border-color:var(--accent)}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--ink-2);padding:6px 8px}
+.btn-ghost:hover{color:var(--ink);background:var(--card-2);border-color:transparent}
+.btn-sm{padding:5px 10px;font-size:13px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+textarea,input[type="text"],input[type="date"],select{
+  width:100%;padding:11px 12px;
+  background:var(--paper);color:var(--ink);
+  border:1px solid var(--rule-2);border-radius:var(--radius);
+  font-family:inherit;font-size:15px;line-height:1.6;
+}
+textarea{resize:vertical;min-height:132px}
+textarea::placeholder,input::placeholder{color:var(--ink-3)}
+label.field{display:flex;flex-direction:column;gap:6px}
+label.field > span{font-size:12.5px;color:var(--ink-2);font-weight:600}
+
+/* ---------- prompt card ---------- */
+.prompt{
+  background:var(--paper);border:1px solid var(--rule-2);border-left:3px solid var(--accent);
+  border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;gap:8px;
+}
+.prompt-q{font-family:"Fraunces",Georgia,serif;font-size:20px;line-height:1.3;letter-spacing:-.01em}
+.prompt-meta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.tag{
+  display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;
+  font-size:11.5px;font-weight:600;background:var(--accent-soft);color:var(--accent-ink);
+}
+.tag-flag{background:var(--flag-soft);color:var(--flag)}
+.tag-good{background:var(--good-soft);color:var(--good)}
+.tag-warn{background:var(--warn-soft);color:var(--warn)}
+.tag-plain{background:var(--card-2);color:var(--ink-2)}
+
+/* ---------- metrics ---------- */
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:var(--radius);overflow:hidden}
+.metric{background:var(--card);padding:11px 12px;display:flex;flex-direction:column;gap:2px}
+.metric-v{font-family:"JetBrains Mono",monospace;font-size:20px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.metric-l{font-size:11px;color:var(--ink-3);letter-spacing:.02em}
+.metric.is-flag .metric-v{color:var(--flag)}
+.metric.is-good .metric-v{color:var(--good)}
+.metric.is-crit .metric-v{color:var(--crit)}
+
+.score-wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.score-dial{width:74px;height:74px;flex:none;position:relative;display:grid;place-items:center}
+.score-dial svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.score-dial .score-n{font-family:"JetBrains Mono",monospace;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.score-note{display:flex;flex-direction:column;gap:2px;min-width:0}
+.score-note b{font-family:"Fraunces",serif;font-size:17px;font-weight:600}
+.score-note span{color:var(--ink-2);font-size:13.5px}
+
+/* ---------- markup ---------- */
+.markup{
+  background:var(--paper);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:16px 18px;font-size:16px;line-height:1.85;white-space:pre-wrap;word-break:break-word;
+}
+.mk{border-radius:2px;padding:0 2px}
+.mk-cut{background:var(--flag-soft);color:var(--flag);text-decoration:line-through;text-decoration-thickness:1.5px}
+.mk-jargon{background:var(--warn-soft);color:var(--warn);text-decoration:underline wavy;text-decoration-thickness:1px;text-underline-offset:3px}
+.mk-passive{background:transparent;color:var(--ink-2);border-bottom:2px dotted var(--rule-2)}
+.mk-long{background:linear-gradient(to bottom,transparent 82%,var(--crit-soft) 82%)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink-3)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+
+.notes{display:flex;flex-direction:column;gap:9px;margin:0;padding:0;list-style:none}
+.note{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.5}
+.note-dot{flex:none;width:6px;height:6px;border-radius:50%;background:var(--flag);margin-top:8px}
+.note.is-good .note-dot{background:var(--good)}
+.note.is-warn .note-dot{background:var(--warn)}
+.note b{font-weight:700}
+.note code{font-family:"JetBrains Mono",monospace;font-size:13px;background:var(--card-2);padding:1px 5px;border-radius:3px}
+
+/* ---------- misc ---------- */
+.empty{color:var(--ink-3);font-size:14px;font-style:italic}
+.list{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.item{
+  border:1px solid var(--rule);border-radius:var(--radius);background:var(--card);
+  padding:12px 14px;display:flex;gap:12px;align-items:flex-start;
+}
+.item .spacer{margin-left:auto}
+.item-title{font-weight:600;font-size:14.5px}
+.item-sub{color:var(--ink-3);font-size:12.5px;margin-top:2px}
+.ladder{counter-reset:step;display:flex;flex-direction:column;gap:0;margin:0;padding:0;list-style:none}
+.ladder li{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--rule)}
+.ladder li:first-child{border-top:0}
+.ladder-n{
+  flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--rule-2);
+  display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-2);
+}
+.ladder-b{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ladder-b b{font-size:14.5px}
+.ladder-b span{color:var(--ink-2);font-size:14px}
+.ladder-b em{color:var(--accent);font-style:normal;font-size:14px}
+
+.timer-face{
+  font-family:"JetBrains Mono",monospace;font-size:clamp(40px,9vw,68px);font-weight:500;
+  letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1;
+}
+.timer-face.is-low{color:var(--flag)}
+.pulse{width:12px;height:12px;border-radius:50%;background:var(--accent);opacity:.25}
+.pulse.on{opacity:1}
+
+.bar{height:7px;border-radius:99px;background:var(--card-2);overflow:hidden}
+.bar > i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .35s ease}
+.bar.is-flag > i{background:var(--flag)}
+
+.heat{display:flex;gap:3px;flex-wrap:wrap}
+.heat i{width:13px;height:13px;border-radius:2px;background:var(--card-2);border:1px solid var(--rule)}
+.heat i.l1{background:var(--accent-soft);border-color:var(--accent-soft)}
+.heat i.l2{background:var(--accent);opacity:.6;border-color:transparent}
+.heat i.l3{background:var(--accent);border-color:transparent}
+
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(12px);
+  background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:999px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;z-index:80;
+}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+details.disc{border:1px solid var(--rule);border-radius:var(--radius);background:var(--card);padding:0}
+details.disc > summary{cursor:pointer;padding:12px 14px;font-weight:600;font-size:14.5px;list-style:none;display:flex;align-items:center;gap:8px}
+details.disc > summary::-webkit-details-marker{display:none}
+details.disc > summary::before{content:"+";font-family:"JetBrains Mono",monospace;color:var(--accent);font-size:15px}
+details.disc[open] > summary::before{content:"–"}
+details.disc > .disc-body{padding:0 14px 14px;display:flex;flex-direction:column;gap:10px;font-size:14.5px;color:var(--ink-2);line-height:1.6}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"><span></span></div>
+    <div>
+      <div class="brand-name">Rehearsal Room</div>
+    </div>
+    <div class="brand-sub">&mdash; practice before it counts</div>
+  </div>
+  <div class="stat-strip">
+    <span class="chip opt" title="Consecutive days you have practised">Streak <b id="chipStreak">0</b>d</span>
+    <span class="chip opt" title="Total drills completed">Reps <b id="chipReps">0</b></span>
+    <span class="chip" id="chipTimer" hidden>&#9679; <b id="chipTimerVal">0:00</b></span>
+  </div>
+  <button class="icon-btn" id="themeBtn" title="Switch light / dark" aria-label="Switch light or dark theme">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg>
+  </button>
+</header>
+
+<div class="shell">
+  <nav class="rail" id="rail" aria-label="Practice modes">
+    <div class="rail-head eyebrow">Practice modes</div>
+  </nav>
+
+  <main class="stage">
+
+    <!-- ============ SHARPEN ============ -->
+    <section class="view" id="view-sharpen" aria-labelledby="h-sharpen">
+      <div class="page-head">
+        <span class="eyebrow">Mode 01 &middot; Concise articulation</span>
+        <h1 id="h-sharpen">Say it in half the words</h1>
+        <p>Answer the prompt the way you would out loud. The room marks up your draft like a proofreader &mdash; every filler, hedge and buried lead &mdash; and shows you the tightened version.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="eyebrow" id="drillCount">Prompt</span>
+          <div class="spacer"></div>
+          <div class="row">
+            <select id="promptFilter" style="width:auto;padding:6px 10px;font-size:13px"></select>
+            <button class="btn btn-sm" id="newPrompt">New prompt</button>
+          </div>
+        </div>
+
+        <div class="prompt">
+          <div class="prompt-q" id="promptText">Loading&hellip;</div>
+          <div class="prompt-meta">
+            <span class="tag" id="promptFramework">PREP</span>
+            <span class="tag tag-plain" id="promptTarget">60 sec &middot; ~140 words</span>
+          </div>
+          <p style="color:var(--ink-2);font-size:14.5px" id="promptTip"></p>
+        </div>
+
+        <div class="row">
+          <button class="btn" id="startTimer">Start 60&#8202;s timer</button>
+          <button class="btn" id="dictateBtn" hidden>Dictate answer</button>
+          <div class="spacer" style="margin-left:auto"></div>
+          <span class="mono" id="liveCount" style="font-size:13px;color:var(--ink-3)">0 words &middot; 0:00 spoken</span>
+        </div>
+
+        <label class="field">
+          <span>Your answer &mdash; write it as you would say it</span>
+          <textarea id="draft" placeholder="Speak it out loud first, then type what you actually said. Rough is fine &mdash; that is the point."></textarea>
+        </label>
+
+        <div class="row">
+          <button class="btn btn-primary" id="analyzeBtn">Mark up my answer</button>
+          <button class="btn" id="clearDraft">Clear</button>
+          <button class="btn btn-ghost btn-sm" id="showModel">Show a strong answer</button>
+        </div>
+      </div>
+
+      <div id="report" hidden style="display:flex;flex-direction:column;gap:22px"></div>
+    </section>
+
+    <!-- ============ SPEAK UP ============ -->
+    <section class="view" id="view-meetings" aria-labelledby="h-meetings">
+      <div class="page-head">
+        <span class="eyebrow">Mode 02 &middot; Meetings</span>
+        <h1 id="h-meetings">Get into the conversation</h1>
+        <p>Speaking up is not a personality trait, it is a prepared sentence and a decision about when to use it. Plan the meeting, log what you actually said, watch the count climb.</p>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-head"><h2>Before the meeting</h2></div>
+          <p style="color:var(--ink-2);font-size:14.5px">Fill this in five minutes before. Walking in with one prepared point beats improvising six.</p>
+          <label class="field"><span>Meeting</span><input type="text" id="mtName" placeholder="Weekly product sync"></label>
+          <label class="field"><span>The one point I will make</span><textarea id="mtPoint" style="min-height:78px" placeholder="Ship dates slip because QA starts too late &mdash; I want to move it two weeks earlier."></textarea></label>
+          <label class="field"><span>The one question I will ask</span><textarea id="mtQuestion" style="min-height:78px" placeholder="What would have to be true for us to cut scope instead of the date?"></textarea></label>
+          <label class="field"><span>When I will say it</span>
+            <select id="mtWhen">
+              <option>In the first ten minutes &mdash; before the room settles</option>
+              <option>Right after the agenda item is introduced</option>
+              <option>When the person before me finishes</option>
+              <option>At the "any other business" moment</option>
+            </select>
+          </label>
+          <div class="row">
+            <button class="btn btn-primary" id="mtSave">Save prep card</button>
+            <button class="btn" id="mtLog">Log a contribution</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>Entry lines</h2><div class="spacer"></div><button class="btn btn-sm" id="entryShuffle">Shuffle</button></div>
+          <p style="color:var(--ink-2);font-size:14.5px">The hardest part is the first three words. Borrow one of these until you have your own.</p>
+          <ul class="list" id="entryList"></ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Contribution log</h2><div class="spacer"></div><span class="chip">This month <b id="mtMonthCount">0</b></span></div>
+        <div class="heat" id="mtHeat" title="Contributions over the last 12 weeks"></div>
+        <ul class="list" id="mtList"></ul>
+      </div>
+
+      <div class="grid grid-2" id="meetingTactics"></div>
+    </section>
+
+    <!-- ============ SMALL TALK ============ -->
+    <section class="view" id="view-smalltalk" aria-labelledby="h-smalltalk">
+      <div class="page-head">
+        <span class="eyebrow">Mode 03 &middot; Rapport</span>
+        <h1 id="h-smalltalk">Small talk, played properly</h1>
+        <p>Small talk is not filler. It is the audition for the real conversation. The skill is not having something to say &mdash; it is climbing from weather to something worth remembering.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 id="stScenarioTitle">Scenario</h2>
+          <div class="spacer"></div>
+          <button class="btn btn-sm" id="stNew">Another scenario</button>
+        </div>
+        <div class="prompt">
+          <div class="prompt-q" id="stScenario">Loading&hellip;</div>
+          <p style="color:var(--ink-2);font-size:14.5px" id="stContext"></p>
+        </div>
+        <label class="field"><span>Your opener &mdash; write the exact words</span><textarea id="stDraft" style="min-height:88px" placeholder="Not &quot;ask about their work&quot;. The literal sentence you would say."></textarea></label>
+        <div class="row">
+          <button class="btn btn-primary" id="stCheck">Check my opener</button>
+          <button class="btn btn-ghost btn-sm" id="stReveal">Show three that work</button>
+        </div>
+        <div id="stFeedback"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>The question ladder</h2></div>
+        <p style="color:var(--ink-2);font-size:14.5px">Every rung trades a little more depth. Most people stop at rung two and call it a personality flaw. Climb one rung per exchange &mdash; and go back down if they do not follow.</p>
+        <ol class="ladder" id="ladderList"></ol>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-head"><h2>Your story bank</h2><div class="spacer"></div><span class="chip"><b id="storyCount">0</b>/5</span></div>
+          <p style="color:var(--ink-2);font-size:14.5px">Interesting people are not quicker. They are rehearsed. Keep five 40-second stories ready and you will never be caught empty.</p>
+          <div class="row"><input type="text" id="storyInput" placeholder="The time the demo failed in front of the CEO" style="flex:1;min-width:200px"><button class="btn" id="storyAdd">Add</button></div>
+          <ul class="list" id="storyList"></ul>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>Techniques</h2></div>
+          <div id="stTactics" style="display:flex;flex-direction:column;gap:10px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PERSUADE ============ -->
+    <section class="view" id="view-persuade" aria-labelledby="h-persuade">
+      <div class="page-head">
+        <span class="eyebrow">Mode 04 &middot; Influence</span>
+        <h1 id="h-persuade">Make the ask land</h1>
+        <p>Persuasion is mostly editing. Say what you want, say what it gets them, say what happens next &mdash; and remove everything that makes you sound unsure you deserve it.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>The ask builder</h2><div class="spacer"></div><button class="btn btn-sm" id="pvExample">Fill an example</button></div>
+        <div class="grid grid-2">
+          <label class="field"><span>Who decides?</span><input type="text" id="pvWho" placeholder="My director, who is judged on delivery dates"></label>
+          <label class="field"><span>What do they care about most?</span><input type="text" id="pvCare" placeholder="Not missing the Q3 launch"></label>
+        </div>
+        <label class="field"><span>The ask, in one sentence</span><textarea id="pvAsk" style="min-height:70px" placeholder="I want two engineers moved onto QA for three weeks."></textarea></label>
+        <label class="field"><span>What is in it for them</span><textarea id="pvWiif" style="min-height:70px" placeholder="It removes the biggest single risk to the Q3 date."></textarea></label>
+        <label class="field"><span>The evidence &mdash; one number or one story</span><textarea id="pvProof" style="min-height:70px" placeholder="The last two releases each slipped nine days, both times on QA."></textarea></label>
+        <label class="field"><span>The next step you want them to take</span><input type="text" id="pvNext" placeholder="Approve the reassignment in Monday's staffing call"></label>
+        <div class="row"><button class="btn btn-primary" id="pvBuild">Assemble the pitch</button></div>
+        <div id="pvOut"></div>
+      </div>
+
+      <div class="grid grid-2" id="persuadeCards"></div>
+
+      <div class="card">
+        <div class="card-head"><h2>Objection practice</h2><div class="spacer"></div><button class="btn btn-sm" id="objNew">Another objection</button></div>
+        <div class="prompt"><div class="prompt-q" id="objText">Loading&hellip;</div></div>
+        <label class="field"><span>Your response</span><textarea id="objDraft" style="min-height:88px" placeholder="Acknowledge, reframe, then answer. Do not start with &quot;but&quot;."></textarea></label>
+        <div class="row"><button class="btn btn-primary" id="objCheck">Mark it up</button><button class="btn btn-ghost btn-sm" id="objReveal">Show a strong response</button></div>
+        <div id="objOut"></div>
+      </div>
+    </section>
+
+    <!-- ============ PRESENT ============ -->
+    <section class="view" id="view-present" aria-labelledby="h-present">
+      <div class="page-head">
+        <span class="eyebrow">Mode 05 &middot; Audiences</span>
+        <h1 id="h-present">Talk to the whole room</h1>
+        <p>A talk is three things an audience can repeat afterwards, in an order they can follow. Build the spine here, then rehearse against the clock.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Talk spine</h2><div class="spacer"></div><button class="btn btn-sm" id="tkClear">Clear</button></div>
+        <div class="grid grid-2">
+          <label class="field"><span>Topic</span><input type="text" id="tkTopic" placeholder="Why we are rebuilding the onboarding flow"></label>
+          <label class="field"><span>Audience &mdash; and what they already believe</span><input type="text" id="tkAud" placeholder="Sales leads, who think onboarding is fine"></label>
+        </div>
+        <label class="field"><span>The one sentence they should repeat tomorrow</span><textarea id="tkThesis" style="min-height:64px" placeholder="Half of new users never finish setup, and that is a fixable problem, not a market problem."></textarea></label>
+        <div class="grid grid-3">
+          <label class="field"><span>Point 1</span><textarea id="tkP1" style="min-height:88px" placeholder="Claim + evidence"></textarea></label>
+          <label class="field"><span>Point 2</span><textarea id="tkP2" style="min-height:88px" placeholder="Claim + evidence"></textarea></label>
+          <label class="field"><span>Point 3</span><textarea id="tkP3" style="min-height:88px" placeholder="Claim + evidence"></textarea></label>
+        </div>
+        <label class="field"><span>Closing ask</span><input type="text" id="tkAsk" placeholder="Give me one designer for six weeks"></label>
+        <div class="row"><button class="btn btn-primary" id="tkBuild">Build the outline</button></div>
+        <div id="tkOut"></div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-head"><h2>Rehearsal clock</h2></div>
+          <div class="row" style="align-items:baseline;gap:14px">
+            <div class="timer-face" id="rhFace">00:00</div>
+            <span class="pulse" id="rhPulse" aria-hidden="true"></span>
+          </div>
+          <div class="row">
+            <button class="btn btn-primary" id="rhStart">Start</button>
+            <button class="btn" id="rhReset">Reset</button>
+            <label class="row" style="gap:6px;font-size:13.5px;color:var(--ink-2)">
+              <input type="checkbox" id="rhMetro"> pace pulse (110&#8202;bpm)
+            </label>
+          </div>
+          <hr class="hr">
+          <p style="color:var(--ink-2);font-size:14.5px">Target length <b id="rhTargetLbl">5 min</b> &mdash; that is roughly <b id="rhWords">700</b> spoken words at a calm 140 per minute.</p>
+          <input type="range" id="rhTarget" min="1" max="45" value="5" style="width:100%">
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>Delivery drills</h2><div class="spacer"></div><button class="btn btn-sm" id="dvNew">Next drill</button></div>
+          <div id="dvBody"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-2" id="presentCards"></div>
+    </section>
+
+    <!-- ============ CONNECT ============ -->
+    <section class="view" id="view-connect" aria-labelledby="h-connect">
+      <div class="page-head">
+        <span class="eyebrow">Mode 06 &middot; Relationships</span>
+        <h1 id="h-connect">Keep the thread alive</h1>
+        <p>Most connections die of neglect, not of a bad first conversation. Write down what matters to people and come back to it &mdash; that single habit is the whole skill.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>People</h2><div class="spacer"></div><span class="chip">Tracking <b id="pplCount">0</b></span></div>
+        <div class="grid grid-2">
+          <label class="field"><span>Name</span><input type="text" id="pplName" placeholder="Priya, data platform"></label>
+          <label class="field"><span>What matters to them &mdash; the specific detail</span><input type="text" id="pplDetail" placeholder="Doing a first half marathon in March; hates vague tickets"></label>
+        </div>
+        <div class="grid grid-2">
+          <label class="field"><span>Last real conversation</span><input type="date" id="pplLast"></label>
+          <label class="field"><span>Open thread to pick up</span><input type="text" id="pplThread" placeholder="Offered to show me their ingestion dashboard"></label>
+        </div>
+        <div class="row"><button class="btn btn-primary" id="pplAdd">Add person</button></div>
+        <ul class="list" id="pplList"></ul>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-head"><h2>Questions that go somewhere</h2><div class="spacer"></div><button class="btn btn-sm" id="dqNew">New question</button></div>
+          <div class="prompt"><div class="prompt-q" id="dqText">Loading&hellip;</div><p style="color:var(--ink-2);font-size:14.5px" id="dqWhy"></p></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>Follow-up habits</h2></div>
+          <div id="connectTactics" style="display:flex;flex-direction:column;gap:10px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROGRESS ============ -->
+    <section class="view" id="view-progress" aria-labelledby="h-progress">
+      <div class="page-head">
+        <span class="eyebrow">Mode 07 &middot; Record</span>
+        <h1 id="h-progress">What you have actually done</h1>
+        <p>Confidence is evidence you can point at. Here is yours.</p>
+      </div>
+
+      <div class="metrics" id="prMetrics"></div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-head"><h2>Clarity score over time</h2></div>
+          <div id="prChart"></div>
+          <p class="empty" id="prChartEmpty">Finish a few markups in Sharpen and the trend line appears here.</p>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>Words you lean on</h2></div>
+          <p style="color:var(--ink-2);font-size:14.5px">Your most-flagged crutches across every draft. Knowing your own three is most of the cure.</p>
+          <ul class="list" id="prCrutches"></ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Lines worth keeping</h2></div>
+        <p style="color:var(--ink-2);font-size:14.5px">Anything you save from a markup or a builder lands here. Reread it before the next meeting.</p>
+        <ul class="list" id="prBank"></ul>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Practice history</h2><div class="spacer"></div><button class="btn btn-sm" id="prExport">Copy my data</button><button class="btn btn-sm" id="prReset">Reset everything</button></div>
+        <ul class="list" id="prHistory"></ul>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================================================
+   1. CONTENT
+   ============================================================ */
+
+var FRAMEWORKS = {
+  PREP:  "Point, Reason, Example, Point. Lead with your conclusion, say why, prove it once, restate it.",
+  BLUF:  "Bottom Line Up Front. First sentence is the answer. Everything after it is support the listener can stop reading.",
+  SCQA:  "Situation, Complication, Question, Answer. Set the shared ground, name what broke, ask the question out loud, answer it.",
+  STAR:  "Situation, Task, Action, Result. Spend most of your words on Action and Result — that is the part about you.",
+  "What / So what / Now what": "Say what happened, say why it matters to this listener, say what you want them to do.",
+  "Rule of three": "Three points, no more. Name them up front, then take them in order. People remember three.",
+  "One breath": "Say the whole thing in a single breath. If you cannot, it is too long for a spoken answer."
+};
+
+var PROMPTS = [
+  {cat:"Status & updates", fw:"BLUF", secs:45,
+   q:"Your manager asks in passing: how is the project going?",
+   tip:"The trap is the chronology. Do not start at the beginning — start at the answer, then give one risk and one ask.",
+   model:"We will hit the date, with one risk. Testing is a week behind because the environment was down, so I have moved two people onto it. If it is still behind on Friday, I will cut the export feature rather than the date. Nothing I need from you today."},
+
+  {cat:"Status & updates", fw:"What / So what / Now what", secs:45,
+   q:"A deadline is going to slip by two weeks. Tell the room.",
+   tip:"Bad news gets shorter, not longer. Name the slip in the first sentence — softening it reads as hiding it.",
+   model:"We are going to be two weeks late, landing on the 28th. The cause is the payments integration — their sandbox changed twice and both times we rebuilt against it. I have already told the sales team so nothing gets promised for the 14th. What I need from you is a decision by Thursday on whether we ship without refunds or wait."},
+
+  {cat:"Status & updates", fw:"Rule of three", secs:60,
+   q:"Summarise a 40-page report for someone who will never read it.",
+   tip:"Three findings. Not eight. The value you add is what you left out.",
+   model:"Three things matter in it. One, churn is concentrated — eighty per cent comes from accounts under ten seats. Two, those accounts leave in month two, not month one, so it is not onboarding, it is the second-month value gap. Three, the fix they recommend costs about a quarter of what we spend acquiring the same accounts. My read: worth doing, and I would start with the second-month trigger emails."},
+
+  {cat:"Opinions & disagreement", fw:"PREP", secs:60,
+   q:"You think the team is solving the wrong problem. Say so, in the meeting, without insulting anyone.",
+   tip:"Disagree with the idea while visibly respecting the person. State your position once, cleanly — repeating it sounds like doubt.",
+   model:"I think we are optimising the wrong thing. The reason is that the complaints are about finding files, not about how fast they load — speed was never in the top five in the last three rounds of feedback. When we shipped the caching work in March, satisfaction did not move. I would rather spend this quarter on search. Happy to be wrong if someone has data pointing the other way."},
+
+  {cat:"Opinions & disagreement", fw:"One breath", secs:30,
+   q:"Someone senior proposes something you believe will fail. You have about fifteen seconds.",
+   tip:"Short, specific, and leave them a door. One objection, the strongest one — not all four.",
+   model:"Before we commit — the same approach failed at my last company because support could not staff it overnight. Can we pressure-test the staffing assumption before Friday?"},
+
+  {cat:"Opinions & disagreement", fw:"SCQA", secs:60,
+   q:"Push back on being given extra work when you are already at capacity.",
+   tip:"Do not say no. Make the trade-off visible and hand the choice back.",
+   model:"Right now I have the migration and the audit, both due the same fortnight. Adding the dashboard means one of the three slips — there is no version where all three land well. So the question is which one matters least this month. My suggestion is the audit moves to April, because nothing downstream depends on it. Tell me if you would rather it was one of the others."},
+
+  {cat:"Explaining", fw:"BLUF", secs:60,
+   q:"Explain what you do at work to a smart twelve-year-old.",
+   tip:"No nouns ending in -tion. Use a verb and a concrete thing they can picture.",
+   model:"I help companies stop losing customers. I look at where people give up on their app — the exact screen where they close it — then I work with the people who build it to fix that screen. Most of the job is finding the one screen that matters out of hundreds."},
+
+  {cat:"Explaining", fw:"SCQA", secs:60,
+   q:"Explain a technical decision to someone non-technical who has to approve it.",
+   tip:"They do not need the mechanism. They need the cost, the risk and the reversibility.",
+   model:"Today all our customer data sits in one database that every service shares. That was fine at ten customers; at two thousand, one bad query slows everything down, which is what happened on the 3rd. The question is whether we split it now or after the launch. I would split it now: it costs three weeks and is boring to do, whereas doing it after means doing it under pressure with customers watching."},
+
+  {cat:"Explaining", fw:"Rule of three", secs:60,
+   q:"Someone joins your project mid-way and asks: what is going on here?",
+   tip:"Orientation before detail. Where we are, how we got here, what happens next.",
+   model:"Three things to orient you. We are building the new billing system, replacing one that nobody can safely change. We are at the halfway point — invoicing works, payments do not. And the next milestone is the internal pilot on the 20th, which is what everything is pointed at. The best way in is to pair with Sam on the payment tests this week."},
+
+  {cat:"Self & career", fw:"BLUF", secs:60,
+   q:"Tell me about yourself.",
+   tip:"Not a biography. A claim about what you are good at, one proof, and where you are heading.",
+   model:"I am an operations lead who fixes processes that have quietly stopped working. At my current company I took a support queue with a four-day response time down to under a day, mostly by rerouting the twelve per cent of tickets that were causing eighty per cent of the delay. I am looking for a role where that work is the job, rather than the thing I do around the job."},
+
+  {cat:"Self & career", fw:"STAR", secs:90,
+   q:"Describe a time you handled a difficult stakeholder.",
+   tip:"Two sentences of setup, then get to what you did. Interviewers are scoring the Action, not the Situation.",
+   model:"Our biggest client wanted a feature we had already declined twice, and had started escalating to our CEO. I owned the relationship, so it was mine to resolve. I asked for thirty minutes to understand what they were actually trying to do, and it turned out the request was a workaround for a reporting gap we could close in a fortnight. I proposed that instead, in writing, with a date. They accepted, we shipped it, and they renewed at a higher tier — and the reporting gap turned out to affect nine other accounts."},
+
+  {cat:"Self & career", fw:"PREP", secs:60,
+   q:"Ask for a promotion or a raise.",
+   tip:"Evidence, not feelings. No apology, no hedge, and stop talking after the ask.",
+   model:"I would like us to move me to senior this cycle. I have been doing the role for about three quarters — I own the reporting platform end to end, and I have been the one onboarding the last two hires. Since June the platform has run without an incident, which was not true before. I am asking you to put me forward at the next review round. What would you need from me to make that a straightforward case?"},
+
+  {cat:"Self & career", fw:"One breath", secs:30,
+   q:"What do you do? — asked at a party by someone outside your industry.",
+   tip:"Aim for a sentence that invites a follow-up question rather than closing the topic.",
+   model:"I am the person who works out why people stop using an app halfway through — basically professional nosiness about other people's frustration."},
+
+  {cat:"Difficult messages", fw:"What / So what / Now what", secs:60,
+   q:"Give a colleague critical feedback about something they keep doing.",
+   tip:"Behaviour, effect, request. Never character. And say it once — restating it turns it into an attack.",
+   model:"In the last three reviews, the design comments came through after the build had started. The effect is that we either ship something you are not happy with or we redo work, and last time that cost us four days. What I want is your comments by the end of the review day, even if they are rough. If that window is not realistic, tell me and we will move the review."},
+
+  {cat:"Difficult messages", fw:"PREP", secs:45,
+   q:"Say no to a request from someone you want to keep a good relationship with.",
+   tip:"A clean no with a reason beats a vague maybe. Do not over-explain — length reads as guilt.",
+   model:"I am not going to be able to take this one on. I have two things landing the same week and adding a third means all three get done badly. If it is still open in April I would genuinely like to do it — and if you need someone sooner, Dan has done this exact kind of review before."},
+
+  {cat:"Difficult messages", fw:"SCQA", secs:60,
+   q:"Admit a mistake you made that affected other people.",
+   tip:"Own it fast, skip the self-flagellation, spend your words on the fix. Long apologies make others manage your feelings.",
+   model:"The numbers in Tuesday's deck were wrong — I pulled them from the staging database, so the growth figure was about twenty per cent too high. Anyone who used that slide externally needs to know. I have sent corrected figures to the three people who presented it, and from now on the report pulls straight from production with the source stamped on the slide. Sorry — that one was mine."},
+
+  {cat:"Difficult messages", fw:"BLUF", secs:45,
+   q:"Interrupt to correct a factual error a senior person just stated.",
+   tip:"Correct the fact, not the person. Neutral tone, no triumph, and hand the floor straight back.",
+   model:"Sorry, one correction before we build on that — the renewal rate is sixty-two per cent, not eighty. The eighty figure is logins, not renewals. It might change the conclusion, so worth checking before we decide. Carry on."},
+
+  {cat:"Social", fw:"One breath", secs:30,
+   q:"Introduce yourself to a group of five people who already know each other.",
+   tip:"Name, one hook, one question back. Do not narrate your job history to a standing group.",
+   model:"I am Will — I work on the payments side, and I have been here about six months. I have been trying to work out who actually knows how the invoicing system works. Is it one of you?"},
+
+  {cat:"Social", fw:"Rule of three", secs:45,
+   q:"Tell a 40-second story about something that went wrong.",
+   tip:"Set-up, turn, landing. Cut every detail that does not aim at the landing — names, dates, the make of the car.",
+   model:"We were demoing to the board and the whole thing went down thirty seconds in. I had no backup, so I just narrated it — described what they would have seen, screen by screen, like radio commentary. Afterwards the chairman said it was the clearest demo he had sat through all year, which taught me something depressing about demos."},
+
+  {cat:"Social", fw:"PREP", secs:45,
+   q:"Someone asks your opinion on something you have not thought about. Answer well anyway.",
+   tip:"It is fine to think out loud, as long as you commit to a position. Take one, name your uncertainty, invite theirs.",
+   model:"I have not thought about it much, but my instinct is that it is overrated. Mostly because every time I have seen it tried, the hard part was never the technology, it was people not changing how they work. Though I might be pattern-matching from two bad examples — what has your experience been?"},
+
+  {cat:"Explaining", fw:"BLUF", secs:45,
+   q:"Someone asks a question in a meeting and you do not know the answer.",
+   tip:"Say you do not know, then say when you will. That reads as confidence; waffling reads as bluffing.",
+   model:"I do not know. I would rather find out than guess at it — I will have the number by end of day and I will send it to the whole thread. My rough expectation is that it is under ten per cent, but do not plan against that until I confirm."},
+
+  {cat:"Status & updates", fw:"PREP", secs:45,
+   q:"Pitch an idea nobody asked for, in thirty seconds, to a busy person.",
+   tip:"Lead with their problem, not your solution. Ask for a small next step, not a decision.",
+   model:"I think we are losing about a day a week to the manual invoice checks. I have watched the process three times and roughly half of it is copying between two systems that could talk to each other. I built a rough version that does it in a few minutes. Can I show you for ten minutes on Thursday, and if you hate it I will drop it?"},
+
+  {cat:"Opinions & disagreement", fw:"What / So what / Now what", secs:60,
+   q:"Your idea was dismissed. Bring it back once, well.",
+   tip:"Do not repeat the original pitch louder. Come back with the objection answered.",
+   model:"I want to come back to the search idea, because I think I answered the wrong objection last time. The concern was cost. I have since scoped it — it is about three weeks of one person, not a quarter, because we can use the index we already build for reporting. Given that, I would like ten minutes at the next planning session to put it back on the list."},
+
+  {cat:"Social", fw:"One breath", secs:30,
+   q:"End a conversation warmly when you need to move on.",
+   tip:"Leaving well is a skill. Signal the exit, give a reason, leave a thread open.",
+   model:"I am going to go and find the person I promised to say hello to — but I want to hear how the move goes. Send me a note when you are settled and we will get a coffee properly."}
+];
+
+var ENTRY_LINES = [
+  {l:"Can I build on that?", w:"Attaches your point to someone else's momentum — the lowest-risk way in."},
+  {l:"Before we move on — one thing.", w:"Buys the floor without asking permission. Works when the room is about to close an item."},
+  {l:"I want to offer a different read of this.", w:"Signals disagreement without confrontation. The room leans in for a 'different read'."},
+  {l:"Can I ask something basic?", w:"Almost always the question three other people have. Asking it is a service, not an exposure."},
+  {l:"I have been quiet on this, and here is why.", w:"Turns your silence into deliberation. Reframes rather than apologises for it."},
+  {l:"Two things, quickly.", w:"Pre-announces the length so nobody starts to disengage, and forces you to actually stop at two."},
+  {l:"What would have to be true for that to work?", w:"The most useful question in any meeting — it interrogates the idea, never the person."},
+  {l:"Let me say the thing nobody is saying.", w:"High risk, high standing. Spend it once a quarter, on something real."},
+  {l:"I agree with the direction. My worry is the sequence.", w:"Splits agreement from objection so your concern cannot be dismissed as negativity."},
+  {l:"Can we slow down for a second?", w:"Legitimate at any level. Rooms move fast out of momentum, not conviction."},
+  {l:"To make sure I have it — you are saying X?", w:"Buys thinking time, checks understanding, and makes the other person feel heard. Three jobs, one sentence."},
+  {l:"I would like to come back to something from earlier.", w:"Reopens a closed item without seeming to relitigate it."}
+];
+
+var MEETING_TACTICS = [
+  {t:"Speak in the first ten minutes", b:"The longer you go without speaking, the higher the bar you set for your own first contribution. Say something early — even agreement with a reason — and the rest of the meeting stops being an audition. This single habit changes more than any amount of preparation."},
+  {t:"Prepare one sentence, not a monologue", b:"You cannot script a meeting, but you can script your one contribution. Write it out before you go in. Reading a prepared line out loud feels like cheating; it is just the same thing musicians do."},
+  {t:"Claim the floor before you use it", b:"'Can I add something?' takes half a second and stops the talk-over that makes people give up. Say it, wait for the half-beat of attention, then start. Starting into a gap without claiming it is why you get spoken over."},
+  {t:"Do not trade off length for authority", b:"The shortest contribution in a meeting is usually the most quoted afterwards. When you have made your point, stop — the silence after it is doing work. Filling it with restatements is what takes the point away."},
+  {t:"Follow up in writing", b:"If you were spoken over, or the point landed badly, send two lines afterwards to one person. Written follow-up is where quiet people win: it is your medium, and it survives the meeting."},
+  {t:"Ask the question you think is stupid", b:"Roughly half of meeting confusion is shared and unspoken. The person who asks 'sorry, what does that acronym mean?' is doing the room a favour, and is remembered as confident rather than uninformed."}
+];
+
+var ST_SCENARIOS = [
+  {s:"You are at a work event, standing near the coffee, next to someone you have never met.", c:"Neutral territory, low stakes, shared situation. The situation itself is the easiest opener you will ever get.",
+   good:["Have you come far for this one?","I have no idea if this coffee is any good — have you risked it?","Are you here with a team, or on your own like me?"]},
+  {s:"You get into a lift with a senior leader. Twelve floors.", c:"Two things must not happen: silence, and a pitch. Aim for one warm exchange and a clean exit.",
+   good:["Morning — how has the week been treating you?","I liked the point you made about hiring on Tuesday — it stuck with me.","Are you back in the office much these days?"]},
+  {s:"You are at a friend's party. You know nobody except the host, who has vanished.", c:"Groups of three are open; pairs in deep conversation are closed. Approach the three.",
+   good:["Mind if I join you? I know exactly one person here and she has abandoned me.","How does everyone know Sarah?","I am going to be honest, I am a party-crasher by association. What have I walked into?"]},
+  {s:"A video call starts and it is just you and one other person for four minutes.", c:"The most avoided small talk in modern work, and the highest-yield. Four minutes, twice a week, becomes a real relationship.",
+   good:["Where are you dialling in from today?","How is your week actually going — not the meeting version?","Before the others join — how did the launch go? I saw it went out."]},
+  {s:"You are seated next to a stranger at a work dinner for two hours.", c:"Long-form. Openers matter less than your ability to follow up. Get them talking about something they choose.",
+   good:["What has been the best thing about this week for you?","How did you end up in this line of work? Nobody plans it.","What are you working on that you actually find interesting?"]},
+  {s:"Someone you met once, months ago, says hello and you cannot remember their name.", c:"Do not bluff. Handled openly, this costs nothing; handled by evasion, it costs the whole conversation.",
+   good:["I remember exactly where we met and I have completely lost your name — rescue me.","Remind me of your name? I am terrible at this and I would rather ask than fake it.","We met at the conference — I am Will, and I owe you a name."]},
+  {s:"You want to talk to someone whose work you admire, at an event where they are surrounded.", c:"Specificity is the whole game. 'I love your work' gets a thank you. A specific line gets a conversation.",
+   good:["The bit in your talk about hiring for taste — how do you actually test for that?","I stole your onboarding checklist for my team. It worked. I owed you a thank you.","Can I ask you the question everyone asks badly? Where did the idea start?"]},
+  {s:"You are new. Everyone around you already knows each other well.", c:"Being new is a licence to ask anything. It expires in about six weeks — use it now.",
+   good:["I am new, so I get to ask naive questions for another month. How does this team actually work?","What do you wish someone had told you in your first week?","Who is the person I should know that nobody thinks to introduce?"]}
+];
+
+var LADDER = [
+  {n:"Situation", d:"Something you can both see right now.", ex:"How long is your commute in?"},
+  {n:"Facts", d:"Neutral information about them. Safe, low-cost, and gets them talking.", ex:"How long have you been on that team?"},
+  {n:"Opinion", d:"Ask them to judge, not report. This is the first rung with any real texture.", ex:"Is the new office better or worse than the old one, honestly?"},
+  {n:"Story", d:"Invite a specific memory. Stories are where people become memorable to each other.", ex:"How did you end up doing this in the first place?"},
+  {n:"Feeling", d:"Ask how something was, not what it was. Most people are never asked this at work.", ex:"Was that period as stressful as it looked from outside?"},
+  {n:"Meaning", d:"What they want, fear, or are working towards. Only after they have climbed with you.", ex:"What would you be doing if this job did not exist?"}
+];
+
+var ST_TACTICS = [
+  {t:"Answer with a hook", b:"'Good, thanks' ends a conversation. 'Good — I have been rebuilding a bike in my kitchen, badly' hands them something to grab. Always leave a hook in your answer."},
+  {t:"Follow the energy, not the topic", b:"When their voice speeds up, you have found the thing they care about. Stay there. Most conversations die because someone changed the subject at the exact moment it got interesting."},
+  {t:"Ask the second question", b:"Almost nobody asks a follow-up to the answer they just got. Doing it consistently makes you memorable and costs you no material of your own."},
+  {t:"Use their name once", b:"Once, early, naturally. Repeat it in your head with a detail attached — 'Priya, half marathon' — and you will still have it in three months."},
+  {t:"Say the small true thing", b:"'I always find these events a bit strange' works because it is honest and it makes the other person's discomfort acceptable. Mild self-disclosure invites the same back."},
+  {t:"Leave before it flattens", b:"End it while it is still good. 'I am going to let you get on — it was good to meet you properly' leaves a warm impression instead of a fading one."}
+];
+
+var PERSUADE_CARDS = [
+  {t:"Lead with their problem", b:"People act on their own agenda, not yours. Before the ask, name the thing they are already worrying about. If you cannot name it, you are not ready to ask — go and find out first.",
+   drill:"Rewrite your last request so the first sentence contains no 'I' and names their concern."},
+  {t:"One number beats three adjectives", b:"'Significant delays' argues; 'nine days, twice' proves. A single concrete figure is worth a paragraph of intensifiers — and intensifiers actively weaken a claim, because they signal you have nothing harder.",
+   drill:"Find the strongest sentence in your case and replace its adjective with a measurement."},
+  {t:"Name the objection first", b:"Raising the strongest counter-argument yourself buys enormous credibility and defuses it before it becomes someone else's weapon. 'The obvious objection is cost, so let me deal with that.'",
+   drill:"Write the best argument against your own ask, then the one sentence that answers it."},
+  {t:"Make the next step small", b:"People say no to commitments and yes to steps. Ask for the meeting, the pilot, the fortnight — not the programme. Momentum is easier to extend than to start.",
+   drill:"Shrink your ask until it can be said yes to in ten seconds without consulting anyone."},
+  {t:"Say it once and stop", b:"Repeating your ask signals you expect refusal. Make it, then be quiet. The silence puts the decision where it belongs and is the single most under-used persuasive move there is.",
+   drill:"Next time you ask for something, count three seconds of silence before you speak again."},
+  {t:"Borrow proof", b:"Your claim is stronger in someone else's mouth. A precedent, a competitor, a name they respect — all move an argument further than a stronger version of your own opinion.",
+   drill:"Find one external proof point — a precedent, a case, a person — to attach to your ask."},
+  {t:"Give them a choice of two yeses", b:"'Should we do this?' invites a no. 'Would you rather start with the pilot or the full rollout?' moves the conversation to how, not whether. Use honestly — both options must be ones you would accept.",
+   drill:"Turn your yes-or-no ask into two acceptable options."},
+  {t:"Match their register", b:"Finance people want the number first, engineers want the mechanism, executives want the risk and the reversibility. Same argument, three orders. Prepare the order before you walk in.",
+   drill:"Write your opening sentence three ways for three different listeners."}
+];
+
+var OBJECTIONS = [
+  {o:"We tried that two years ago and it did not work.",
+   a:"Good — I would rather learn from that than repeat it. What I understand went wrong was the rollout, not the idea: it went to everyone at once with no support. What I am proposing is one team for a month. If it fails there, it fails cheaply and we stop. What else went wrong last time that I should know about?"},
+  {o:"We do not have the budget for this.",
+   a:"Understood — so let me put it against what we already spend. The manual process costs about a day a week of coordinator time, which is roughly twelve thousand a year. This is a one-off six. If the budget genuinely is not there this quarter, tell me and I will bring it back in the next planning round with the numbers firmed up."},
+  {o:"This is not a priority right now.",
+   a:"That is fair, and I am not asking to displace anything. What I am asking for is two hours to scope it properly, so that when it does become a priority we are not starting cold. Is there a moment in the next month where that would be useful?"},
+  {o:"I do not think you have the experience for this.",
+   a:"Say more about which part concerns you — I would rather address the specific gap than argue in general. On the delivery side I have run two migrations of a similar size. If the concern is the stakeholder work, that is a fair gap, and I would want support on it rather than pretend otherwise."},
+  {o:"The team will never go for it.",
+   a:"Then I would want to know that before we spend anything on it. Can I talk to three of them this week and come back with what they actually said? If they hate it, I will bring you that answer just as fast."},
+  {o:"Let us take this offline.",
+   a:"Happy to — can we put a time on it now, so it does not evaporate? Ten minutes Thursday works for me. And so the room knows what is parked: the open question is whether we fund QA before or after the launch."},
+  {o:"Why should we go with you and not one of the others?",
+   a:"Because the problem you described is specifically the one I have solved before — I took a support queue from four days to one at my last company, and the mechanism was the same routing issue you have. I cannot tell you the others cannot do it. I can tell you I have already made these mistakes once, at someone else's expense."}
+];
+
+var PRESENT_CARDS = [
+  {t:"Open cold, not warm", b:"Skip 'thanks for having me' and the agenda slide. Open with the sharpest thing you have: a number, a claim, a thirty-second story. You have about twenty seconds before an audience decides how much attention to lend you.",
+   drill:"Write your first sentence with no throat-clearing. No thanks, no apology, no housekeeping."},
+  {t:"Pause where you would say 'um'", b:"A filler is a held place in a queue — it says 'I have not finished, do not take the floor'. Silence does the same job and reads as authority. It feels four times longer to you than to the room.",
+   drill:"Record yourself for two minutes. Every time you hear a filler, replace it with two seconds of nothing."},
+  {t:"Land the ending", b:"Most talks stop rather than end. Write your final two sentences word for word and memorise them, so that whatever happens in the middle you finish on your terms — and never end on 'so, yeah, that is it'.",
+   drill:"Write your closing two sentences and say them out loud five times."},
+  {t:"Slow down at the important part", b:"Nerves make everyone speed up, and the audience loses the sentence that mattered. Mark your two key sentences and deliberately halve your pace for them. Contrast is what signals importance.",
+   drill:"Mark two sentences in your talk. Read them at half speed."},
+  {t:"Look at three people", b:"Scanning a room reads as anxiety. Pick three anchors — left, centre, right — and give each a whole sentence. To everyone else it reads as eye contact with the room.",
+   drill:"In your next meeting, hold one thought per person across three people."},
+  {t:"Rehearse standing, out loud, once", b:"Reading your slides in your head is not rehearsal — it exercises the wrong system. One full standing run-through out loud is worth ten silent read-throughs, because it is the only version that finds the sentences you cannot actually say."},
+];
+
+var DELIVERY_DRILLS = [
+  {t:"The pause drill", m:"2 min", b:"Talk about your day for two minutes. Every time you would say um, uh or so, close your mouth instead and count one-two silently. Nothing else changes. Most people can halve their filler rate in a week with this alone."},
+  {t:"The one-breath test", m:"1 min", b:"Take your key message and say it in one breath. If you run out of air, it is too long for anyone to follow spoken. Cut and repeat until it fits comfortably with air to spare."},
+  {t:"Read the last paragraph slowly", m:"3 min", b:"Take any paragraph of writing and read it out loud at roughly half your natural pace. Hold the last word of each sentence for a beat. This trains you out of the rushed trailing-off ending that makes statements sound like questions."},
+  {t:"The elevator loop", m:"5 min", b:"Explain your current project in 30 seconds. Then in 15. Then in one sentence. Then in six words. Each cut forces a decision about what actually matters."},
+  {t:"Cold open practice", m:"3 min", b:"Pick three topics at random and give each a 20-second opening — no preamble, straight into the sharpest thing. You are training the first twenty seconds, which is the part nerves destroy."},
+  {t:"Voice down at the end", m:"2 min", b:"Say five statements and deliberately drop your pitch on the final word of each. Rising ends turn statements into requests for approval. Most people do this without knowing."},
+  {t:"Mirror the room", m:"2 min", b:"Practise projecting to the back wall rather than the screen. Speak to a fixed point about three metres beyond where you are looking. Volume solves more perceived-confidence problems than word choice does."}
+];
+
+var DEEP_QUESTIONS = [
+  {q:"What are you working on at the moment that you actually find interesting?", w:"Filters out the polite job answer and gets the real one."},
+  {q:"How did you end up doing this? Nobody plans it.", w:"Invites a story, and the aside gives them permission to admit it was accidental."},
+  {q:"What is something you have changed your mind about recently?", w:"Signals that you value thinking over consistency. Almost always produces something real."},
+  {q:"What is the part of your job nobody sees?", w:"Lets someone talk about effort that usually goes unacknowledged."},
+  {q:"Who has been the biggest influence on how you work?", w:"People love talking about their mentors, and it tells you what they value."},
+  {q:"What would you be doing if this had not worked out?", w:"Opens the door to the road not taken — usually the more interesting version of them."},
+  {q:"What are you reading, watching or arguing about at the moment?", w:"Three doors instead of one. Someone will walk through at least one."},
+  {q:"What is something you are unreasonably good at?", w:"Playful, invites a boast without the discomfort of boasting."},
+  {q:"What has surprised you most about this year?", w:"Broad enough to be answered honestly at any depth they choose."},
+  {q:"What do you wish more people asked you about?", w:"A direct invitation. Rarely asked, almost never wasted."}
+];
+
+var CONNECT_TACTICS = [
+  {t:"Write it down within an hour", b:"The specific detail — the half marathon, the daughter's exams, the house move — is the whole asset, and it decays within a day. Write it down before you get home. Memory is not the skill; the note is."},
+  {t:"Follow up within 48 hours", b:"One line, no agenda: 'Good to meet you properly — here is that article I mentioned.' The window closes fast, and a follow-up with nothing to sell is remembered precisely because it is rare."},
+  {t:"Give before you need anything", b:"An introduction, a link, a useful sentence. Relationships built at the moment you need something are transactions; the same act six months earlier is a relationship."},
+  {t:"Reopen the thread you left", b:"'How did the half marathon go?' three months later is worth more than fifty pleasant conversations. It proves you were actually listening, which almost nobody does."},
+  {t:"Have a standing rhythm", b:"Two people a week, fifteen minutes each. Not networking — just staying in contact with people you like. Doing it on a schedule beats doing it when you feel like it, because you will not feel like it."},
+  {t:"Be specific in praise", b:"'Great presentation' evaporates. 'The way you handled the pricing question — you did not get defensive' is remembered for years, because it proves attention."}
+];
+
+/* ============================================================
+   2. ANALYSIS ENGINE
+   ============================================================ */
+
+var LEXICON = [
+  {key:"filler", label:"Filler", cls:"mk-cut", cut:true, weight:3,
+   why:"Sound without meaning. In speech, replace it with a pause — silence reads as authority, filler reads as searching.",
+   terms:["um","umm","uh","uhh","er","erm","ah","you know","i mean","sort of","kind of","basically","literally","actually","honestly","obviously","essentially","to be honest","at the end of the day","so yeah","and stuff","or whatever","right?","yeah so","anyway","if i am honest","if i'm honest","or anything like that","and so on","you see","i suppose"]},
+
+  {key:"hedge", label:"Hedge", cls:"mk-cut", cut:true, weight:3,
+   why:"Softeners that quietly withdraw the sentence as you say it. If it is your view, the sentence already says so.",
+   terms:["i think","i feel like","i guess","i believe","i would say","i suppose","maybe","perhaps","probably","possibly","somewhat","a little bit","a bit","fairly","i am not sure but","i'm not sure but","i could be wrong","it seems like","arguably","more or less","hopefully","i just wanted to","i was wondering if","i just think","just a thought","if that makes sense","does that make sense","or something","i mean maybe"]},
+
+  {key:"apology", label:"Self-diminishing", cls:"mk-cut", cut:true, weight:4,
+   why:"Pre-emptive apology tells the listener to discount you before you have said anything. Delete it and say the thing.",
+   terms:["sorry to bother","sorry to interrupt","sorry but","apologies for","i am no expert","i'm no expert","this might be stupid","this is probably obvious","this may be a stupid question","i might be wrong","just my opinion","just my two cents","if that is okay","if that's okay","i hate to ask","i know this is a lot","i am probably overthinking","i'm probably overthinking","sorry for the long"]},
+
+  {key:"intensifier", label:"Intensifier", cls:"mk-cut", cut:true, weight:2,
+   why:"An intensifier is a confession that the noun is not strong enough. Replace with a fact, or delete.",
+   terms:["very","really","extremely","incredibly","super","totally","absolutely","definitely","massively","hugely","seriously","truly","utterly","quite","pretty much","a lot of","tons of","so much"]},
+
+  {key:"jargon", label:"Corporate filler", cls:"mk-jargon", cut:false, weight:4,
+   why:"Office dialect. It makes a sentence sound busy and mean less. There is a plain word for every one of these.",
+   terms:["utilize","utilise","leverage","synergy","synergies","circle back","touch base","bandwidth","low-hanging fruit","move the needle","going forward","at this point in time","in order to","due to the fact that","with regard to","in terms of","ideate","operationalize","operationalise","holistic","paradigm","deep dive","reach out","socialize","socialise","take it offline","granular","robust","seamless","best practice","value-add","drill down","learnings","north star","boil the ocean","table stakes","cross-functional alignment","action item","think outside the box","peel the onion","run it up the flagpole","open the kimono","double click on"]}
+];
+
+var PLAIN_SWAP = {
+  "utilize":"use","utilise":"use","leverage":"use","circle back":"come back to it","touch base":"talk",
+  "bandwidth":"time","low-hanging fruit":"easy wins","move the needle":"make a difference",
+  "going forward":"from now on","at this point in time":"now","in order to":"to",
+  "due to the fact that":"because","with regard to":"about","in terms of":"for","ideate":"think",
+  "operationalize":"run","operationalise":"run","deep dive":"look closely","reach out":"get in touch",
+  "socialize":"share","socialise":"share","granular":"detailed","learnings":"lessons",
+  "drill down":"look closer","holistic":"whole","paradigm":"model","seamless":"smooth",
+  "double click on":"look closer at","action item":"next step","take it offline":"talk after",
+  "value-add":"benefit","best practice":"the usual way","north star":"goal","table stakes":"the minimum",
+  "boil the ocean":"do everything at once","think outside the box":"try something different",
+  "peel the onion":"look deeper","run it up the flagpole":"check with people","open the kimono":"be open",
+  "cross-functional alignment":"agreement across teams","robust":"reliable","synergy":"overlap","synergies":"overlaps",
+  "i just wanted to":"I want to","i was wondering if":"could you","i would like to say":"I want to say"
+};
+
+var WEAK_OPENERS = ["so ","well ","basically ","yeah ","okay so","um ","uh ","i mean","i guess","i think","just ","right so","obviously","to be honest"];
+
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function escRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); }
+
+var LEX_RES = LEXICON.map(function(cat){
+  return {
+    cat:cat,
+    res:cat.terms.map(function(t){
+      var body = escRe(t);
+      var lead = /^[a-z0-9]/i.test(t) ? "\\b" : "";
+      var tail = /[a-z0-9?]$/i.test(t) ? (/\?$/.test(t) ? "" : "\\b") : "";
+      return new RegExp(lead + body + tail, "gi");
+    })
+  };
+});
+
+var LIKE_RE = /(?:,\s*like\b|\blike\s*,)/gi;
+var OPENER_RE = /(^|[.!?]\s+|\n)\s*(so|well|yeah|yep|okay|ok|anyway|look)\b[,\s]/gi;
+var PASSIVE_RE = /\b(?:is|are|was|were|be|been|being|get|gets|got)\s+(?:\w+ly\s+)?(?:[a-z]+(?:ed|en))\b/gi;
+
+function words(text){
+  var m = String(text).trim().match(/[A-Za-z0-9'’\-]+/g);
+  return m ? m : [];
+}
+function sentences(text){
+  var s = String(text), out = [], buf = "";
+  for(var i=0;i<s.length;i++){
+    var ch = s.charAt(i);
+    buf += ch;
+    var isEnd = (ch === "." || ch === "!" || ch === "?");
+    var isBreak = (ch === "\n");
+    if(isBreak || (isEnd && (i+1 >= s.length || /\s/.test(s.charAt(i+1))))){
+      if(buf.trim()) out.push(buf.trim());
+      buf = "";
+    }
+  }
+  if(buf.trim()) out.push(buf.trim());
+  return out;
+}
+function clamp(n,a,b){ return Math.max(a, Math.min(b, n)); }
+function fmtTime(sec){
+  sec = Math.max(0, Math.round(sec));
+  var m = Math.floor(sec/60), s = sec%60;
+  return m + ":" + (s<10 ? "0"+s : s);
+}
+
+function analyze(text, targetWords){
+  var out = {
+    ok:false, words:0, ranges:[], counts:{}, hits:{}, notes:[],
+    score:0, sentences:[], longest:0, longSentences:[], avgSentence:0,
+    passive:0, tightened:"", spokenSec:0, fillerRate:0
+  };
+  text = String(text || "").replace(/\r/g,"");
+  if(!text.trim()){ return out; }
+  out.ok = true;
+
+  var w = words(text);
+  out.words = w.length;
+  out.spokenSec = w.length / 140 * 60;
+
+  /* --- find flagged ranges --- */
+  var raw = [];
+  LEX_RES.forEach(function(entry){
+    entry.res.forEach(function(re){
+      re.lastIndex = 0;
+      var m;
+      while((m = re.exec(text)) !== null){
+        if(m[0].length === 0){ re.lastIndex++; continue; }
+        raw.push({s:m.index, e:m.index+m[0].length, key:entry.cat.key, term:m[0].toLowerCase().trim()});
+      }
+    });
+  });
+  OPENER_RE.lastIndex = 0;
+  var om;
+  while((om = OPENER_RE.exec(text)) !== null){
+    var word = om[2];
+    var wOff = om.index + om[0].indexOf(word, om[1].length);
+    raw.push({s:wOff, e:wOff+word.length, key:"filler", term:word.toLowerCase()});
+  }
+  LIKE_RE.lastIndex = 0;
+  var lm;
+  while((lm = LIKE_RE.exec(text)) !== null){
+    var off = lm[0].indexOf("like");
+    raw.push({s:lm.index+off, e:lm.index+off+4, key:"filler", term:"like"});
+  }
+  PASSIVE_RE.lastIndex = 0;
+  var pm;
+  while((pm = PASSIVE_RE.exec(text)) !== null){
+    raw.push({s:pm.index, e:pm.index+pm[0].length, key:"passive", term:pm[0].toLowerCase()});
+  }
+
+  /* longest match wins on overlap */
+  raw.sort(function(a,b){ return a.s - b.s || (b.e-b.s) - (a.e-a.s); });
+  var taken = [];
+  raw.forEach(function(r){
+    for(var i=0;i<taken.length;i++){
+      if(r.s < taken[i].e && r.e > taken[i].s) return;
+    }
+    taken.push(r);
+  });
+  taken.sort(function(a,b){ return a.s - b.s; });
+  out.ranges = taken;
+
+  taken.forEach(function(r){
+    out.counts[r.key] = (out.counts[r.key]||0) + 1;
+    out.hits[r.key] = out.hits[r.key] || {};
+    out.hits[r.key][r.term] = (out.hits[r.key][r.term]||0) + 1;
+  });
+  out.passive = out.counts.passive || 0;
+
+  /* --- sentence shape --- */
+  var sents = sentences(text);
+  out.sentences = sents;
+  var lens = sents.map(function(s){ return words(s).length; });
+  out.longest = lens.length ? Math.max.apply(null, lens) : 0;
+  out.avgSentence = lens.length ? Math.round(w.length / lens.length) : 0;
+  sents.forEach(function(s,i){
+    if(lens[i] > 26) out.longSentences.push(s);
+  });
+
+  /* --- buried lead --- */
+  var first = (sents[0] || "").toLowerCase();
+  var buried = false, buriedWhy = "";
+  for(var i=0;i<WEAK_OPENERS.length;i++){
+    if(first.indexOf(WEAK_OPENERS[i]) === 0){ buried = true; buriedWhy = "it opens with “" + WEAK_OPENERS[i].trim() + "”"; break; }
+  }
+  if(!buried && words(sents[0]||"").length > 32){ buried = true; buriedWhy = "the first sentence runs to " + words(sents[0]).length + " words before it arrives anywhere"; }
+  if(!buried){
+    var firstEnd = (sents[0]||"").length;
+    var inFirst = taken.filter(function(r){ return r.e <= firstEnd && (r.key==="hedge"||r.key==="apology"); });
+    if(inFirst.length){ buried = true; buriedWhy = "the first sentence hedges before it commits"; }
+  }
+  out.buried = buried;
+
+  /* --- score --- */
+  var cutW = 0;
+  LEXICON.forEach(function(c){
+    if(c.key === "jargon") return;
+    cutW += (out.counts[c.key]||0) * c.weight;
+  });
+  var cutCount = 0;
+  LEXICON.forEach(function(c){ if(c.key !== "jargon") cutCount += (out.counts[c.key]||0); });
+  var cutDensity = out.words ? cutCount / out.words : 0;
+  var pen = 0;
+  pen += Math.min(30, cutW);
+  /* density matters as much as volume: a 16-word answer with 5 cuttable words
+     is a worse habit than a 200-word answer with the same five */
+  pen += Math.min(22, Math.round(cutDensity * 70));
+  pen += Math.min(20, (out.counts.jargon||0) * 4);
+  pen += Math.min(15, out.longSentences.length * 5);
+  pen += Math.min(12, out.passive * 3);
+  if(buried) pen += 8;
+  var overBy = targetWords ? (out.words - targetWords) / targetWords : 0;
+  if(targetWords && overBy > 0.4) pen += 10;
+  else if(targetWords && overBy > 0.15) pen += 5;
+  out.score = Math.round(clamp(100 - pen, 0, 100));
+  out.fillerRate = out.words ? ((out.counts.filler||0) + (out.counts.hedge||0)) / out.words * 100 : 0;
+
+  /* --- tightened draft --- */
+  var cutRanges = taken.filter(function(r){
+    var c = LEXICON.filter(function(x){return x.key===r.key;})[0];
+    return c && c.cut;
+  });
+  var GAP = "\u0000";
+  var tight = "", cursor = 0;
+  taken.forEach(function(r){
+    if(r.key === "passive") return;
+    var c = LEXICON.filter(function(x){return x.key===r.key;})[0];
+    if(!c) return;
+    tight += text.slice(cursor, r.s);
+    var swap = PLAIN_SWAP[r.term];
+    if(swap) tight += swap;
+    else if(c.cut) tight += GAP;
+    else tight += text.slice(r.s, r.e);
+    cursor = r.e;
+  });
+  tight += text.slice(cursor);
+  tight = tight
+    .replace(/,[ \t]*\u0000[ \t]*,/g, " ")        /* parenthetical aside: both commas go with it */
+    .replace(/[ \t]*\u0000[ \t]*,[ \t]*/g, ", ")
+    .replace(/[ \t]*\u0000[ \t]*/g, " ")
+    .replace(/[ \t]{2,}/g," ")
+    .replace(/\s+([,.;:!?])/g,"$1")
+    .replace(/([,.;:!?])([A-Za-z])/g,"$1 $2")
+    .replace(/,\s*,/g,",")
+    .replace(/^[\s,;:.]+/,"")
+    .replace(/\n[\s,;:]+/g,"\n")
+    .replace(/\band\s+,/g,"and")
+    .trim();
+  tight = tight.replace(/(^|[.!?]\s+|\n)([a-z])/g, function(_,p,ch){ return p + ch.toUpperCase(); });
+  out.tightened = tight;
+  out.tightWords = words(tight).length;
+
+  /* --- notes --- */
+  var notes = [];
+  function topTerms(key, n){
+    var h = out.hits[key] || {};
+    return Object.keys(h).sort(function(a,b){ return h[b]-h[a]; }).slice(0, n||3)
+      .map(function(t){ return "<code>" + esc(t) + "</code>" + (h[t]>1 ? " ×"+h[t] : ""); });
+  }
+  LEXICON.forEach(function(c){
+    var n = out.counts[c.key] || 0;
+    if(!n) return;
+    notes.push({
+      kind: c.key === "intensifier" ? "warn" : "bad",
+      html: "<b>" + n + " " + c.label.toLowerCase() + (n>1?"s":"") + "</b> — " + topTerms(c.key).join(", ") + ". " + c.why
+    });
+  });
+  if(out.passive){
+    notes.push({kind:"warn", html:"<b>" + out.passive + " passive construction" + (out.passive>1?"s":"") + "</b> — " + topTerms("passive",2).join(", ") + ". Passive voice hides who did it. Name the actor and the sentence gets shorter and braver."});
+  }
+  if(buried){
+    notes.push({kind:"bad", html:"<b>Buried lead</b> — " + buriedWhy + ". Move your conclusion into the first sentence. A listener decides how hard to concentrate during it."});
+  }
+  out.longSentences.forEach(function(s){
+    notes.push({kind:"warn", html:"<b>Long sentence</b> (" + words(s).length + " words) — <span class=\"mk-long\">" + esc(s.slice(0,120)) + (s.length>120?"…":"") + "</span> Spoken sentences should land under 20 words. Find the conjunction and cut it in two."});
+  });
+  if(targetWords && overBy > 0.15){
+    notes.push({kind:"bad", html:"<b>Over length</b> — " + out.words + " words against a target of about " + targetWords + ". That is " + fmtTime(out.spokenSec) + " of talking. The tightened version below is a starting point, not the finish."});
+  }
+  if(targetWords && out.words < targetWords * 0.35){
+    notes.push({kind:"warn", html:"<b>Possibly too thin</b> — " + out.words + " words. Concise is not the same as sparse. Check you have given one piece of evidence, not just the claim."});
+  }
+  if(!out.counts.filler && !out.counts.hedge && !out.counts.apology){
+    notes.push({kind:"good", html:"<b>No filler, no hedging</b> — every sentence commits. This is the hardest part and you have done it."});
+  }
+  if(!buried && out.ok){
+    notes.push({kind:"good", html:"<b>Leads with the point</b> — the first sentence carries your answer. Everything after it is optional for the listener, which is exactly right."});
+  }
+  if(/\d/.test(text)){
+    notes.push({kind:"good", html:"<b>You used a number</b> — concrete figures do more persuasive work than any adjective. Keep this habit."});
+  }
+  if(/\?/.test(text) || /\b(i want|i need|i am asking|can you|could you|will you|i would like)\b/i.test(text)){
+    notes.push({kind:"good", html:"<b>There is a clear ask</b> — the listener knows what to do next. Most answers stop one sentence short of this."});
+  }
+  if(out.avgSentence && out.avgSentence <= 16 && out.longSentences.length === 0){
+    notes.push({kind:"good", html:"<b>Good spoken rhythm</b> — average sentence " + out.avgSentence + " words. Short sentences are what make speech easy to follow."});
+  }
+  out.notes = notes.sort(function(a,b){
+    var rank = {bad:0, warn:1, good:2};
+    return rank[a.kind] - rank[b.kind];
+  });
+  return out;
+}
+
+function renderMarkup(text, ranges){
+  var html = "", cursor = 0;
+  ranges.forEach(function(r){
+    html += esc(text.slice(cursor, r.s));
+    var cls = r.key === "passive" ? "mk-passive" : (r.key === "jargon" ? "mk-jargon" : "mk-cut");
+    var lex = LEXICON.filter(function(x){return x.key===r.key;})[0];
+    var title = r.key === "passive" ? "Passive voice" : (lex ? lex.label : "");
+    html += "<span class=\"mk " + cls + "\" title=\"" + esc(title) + "\">" + esc(text.slice(r.s, r.e)) + "</span>";
+    cursor = r.e;
+  });
+  html += esc(text.slice(cursor));
+  return html;
+}
+
+/* ============================================================
+   3. STATE
+   ============================================================ */
+
+var KEY = "rehearsalroom.v1";
+var S = {
+  days:[], reps:0, history:[], crutches:{}, bank:[],
+  meetings:[], prep:{}, stories:[], people:[], theme:null
+};
+
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw){
+      var p = JSON.parse(raw);
+      Object.keys(S).forEach(function(k){ if(p[k] !== undefined) S[k] = p[k]; });
+    }
+  }catch(e){ /* private window, blocked storage — run without memory */ }
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
+}
+function today(){ return new Date().toISOString().slice(0,10); }
+function markDay(){
+  var d = today();
+  if(S.days.indexOf(d) === -1){ S.days.push(d); S.days.sort(); }
+}
+function streak(){
+  if(!S.days.length) return 0;
+  var n = 0, cur = new Date();
+  for(;;){
+    var iso = cur.toISOString().slice(0,10);
+    if(S.days.indexOf(iso) !== -1){ n++; cur.setDate(cur.getDate()-1); }
+    else if(n === 0 && iso === today()){ cur.setDate(cur.getDate()-1); }
+    else break;
+    if(n > 400) break;
+  }
+  return n;
+}
+function record(mode, label, score, words){
+  S.reps++;
+  markDay();
+  S.history.push({d:Date.now(), mode:mode, label:label, score:(score==null?null:score), words:words||0});
+  if(S.history.length > 300) S.history = S.history.slice(-300);
+  save();
+  paintChips();
+}
+function bump(hits){
+  Object.keys(hits||{}).forEach(function(cat){
+    if(cat === "passive") return;
+    Object.keys(hits[cat]).forEach(function(term){
+      S.crutches[term] = (S.crutches[term]||0) + hits[cat][term];
+    });
+  });
+}
+
+/* ============================================================
+   4. DOM HELPERS
+   ============================================================ */
+
+function $(id){ return document.getElementById(id); }
+function el(tag, cls, html){
+  var n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(html != null) n.innerHTML = html;
+  return n;
+}
+var toastTimer;
+function toast(msg){
+  var t = $("toast");
+  t.textContent = msg;
+  t.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 2200);
+}
+function pick(arr, notThis){
+  if(arr.length < 2) return arr[0];
+  var v;
+  do { v = arr[Math.floor(Math.random()*arr.length)]; } while(v === notThis);
+  return v;
+}
+function copyText(text, okMsg){
+  try{
+    navigator.clipboard.writeText(text).then(function(){ toast(okMsg || "Copied"); },
+      function(){ toast("Could not copy — select the text and copy manually"); });
+  }catch(e){ toast("Could not copy — select the text and copy manually"); }
+}
+function paintChips(){
+  $("chipStreak").textContent = streak();
+  $("chipReps").textContent = S.reps;
+}
+
+/* ============================================================
+   5. NAVIGATION
+   ============================================================ */
+
+var MODES = [
+  {id:"sharpen",   n:"01", t:"Sharpen",    d:"Say it in half the words"},
+  {id:"meetings",  n:"02", t:"Speak Up",   d:"Get into the conversation"},
+  {id:"smalltalk", n:"03", t:"Small Talk", d:"Openers that go somewhere"},
+  {id:"persuade",  n:"04", t:"Persuade",   d:"Make the ask land"},
+  {id:"present",   n:"05", t:"Present",    d:"Talk to the whole room"},
+  {id:"connect",   n:"06", t:"Connect",    d:"Keep the thread alive"},
+  {id:"progress",  n:"07", t:"Progress",   d:"What you have done"}
+];
+
+function buildRail(){
+  var rail = $("rail");
+  MODES.forEach(function(m){
+    var b = el("button","nav-item");
+    b.type = "button";
+    b.dataset.go = m.id;
+    b.innerHTML = '<span class="nav-row"><span class="nav-num">' + m.n + '</span><span class="nav-title">' + m.t + '</span></span><span class="nav-desc">' + m.d + '</span>';
+    b.addEventListener("click", function(){ go(m.id); });
+    rail.appendChild(b);
+  });
+  var foot = el("div","rail-foot","Everything you write stays in this browser. Nothing is uploaded.");
+  rail.appendChild(foot);
+}
+function go(id){
+  MODES.forEach(function(m){
+    var v = $("view-" + m.id);
+    if(v) v.classList.toggle("is-on", m.id === id);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".nav-item"), function(b){
+    b.setAttribute("aria-current", b.dataset.go === id ? "true" : "false");
+  });
+  if(id === "progress") paintProgress();
+  try{ localStorage.setItem(KEY + ".view", id); }catch(e){}
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ============================================================
+   6. SHARED REPORT RENDERER
+   ============================================================ */
+
+function scoreBand(n){
+  if(n >= 88) return {t:"Tight", s:"This would land in a room. Nothing to remove.", c:"var(--good)"};
+  if(n >= 72) return {t:"Nearly there", s:"Clear, with a few words doing no work.", c:"var(--accent)"};
+  if(n >= 55) return {t:"Loose", s:"The point is in there, wrapped in padding.", c:"var(--warn)"};
+  return {t:"Buried", s:"The listener has to dig. Cut hard and lead with the answer.", c:"var(--crit)"};
+}
+
+function dial(n){
+  var band = scoreBand(n);
+  var r = 32, c = 2 * Math.PI * r;
+  return '<div class="score-dial">' +
+    '<svg viewBox="0 0 74 74" width="74" height="74" aria-hidden="true">' +
+      '<circle cx="37" cy="37" r="' + r + '" fill="none" stroke="var(--card-2)" stroke-width="6"/>' +
+      '<circle cx="37" cy="37" r="' + r + '" fill="none" stroke="' + band.c + '" stroke-width="6" stroke-linecap="round" ' +
+        'stroke-dasharray="' + c + '" stroke-dashoffset="' + (c - c * n/100) + '"/>' +
+    '</svg>' +
+    '<span class="score-n" style="color:' + band.c + '">' + n + '</span></div>';
+}
+
+function metricsBlock(a, targetWords){
+  function m(v,l,cls){ return '<div class="metric ' + (cls||"") + '"><span class="metric-v">' + v + '</span><span class="metric-l">' + l + '</span></div>'; }
+  var cuts = (a.counts.filler||0) + (a.counts.hedge||0) + (a.counts.apology||0) + (a.counts.intensifier||0);
+  return '<div class="metrics">' +
+    m(a.words, targetWords ? "words · target " + targetWords : "words") +
+    m(fmtTime(a.spokenSec), "spoken aloud") +
+    m(cuts, "cuttable words", cuts ? "is-flag" : "is-good") +
+    m(a.counts.jargon||0, "jargon", (a.counts.jargon||0) ? "is-flag" : "is-good") +
+    m(a.avgSentence, "avg sentence", a.avgSentence > 22 ? "is-flag" : "") +
+    m(a.longest, "longest sentence", a.longest > 26 ? "is-crit" : "") +
+    '</div>';
+}
+
+function reportHTML(a, targetWords, opts){
+  opts = opts || {};
+  var band = scoreBand(a.score);
+  var saved = Math.max(0, a.words - a.tightWords);
+  var pct = a.words ? Math.round(saved / a.words * 100) : 0;
+
+  var h = '';
+  h += '<div class="card">' +
+    '<div class="card-head"><span class="eyebrow">Markup</span></div>' +
+    '<div class="score-wrap">' + dial(a.score) +
+      '<div class="score-note"><b>' + band.t + ' — ' + a.score + '/100</b><span>' + band.s + '</span></div>' +
+    '</div>' +
+    metricsBlock(a, targetWords) +
+    '<div class="markup">' + renderMarkup(opts.text, a.ranges) + '</div>' +
+    '<div class="legend">' +
+      '<span><i style="background:var(--flag-soft)"></i>cut it</span>' +
+      '<span><i style="background:var(--warn-soft)"></i>plain word exists</span>' +
+      '<span><i style="background:var(--rule-2)"></i>passive voice</span>' +
+    '</div>' +
+  '</div>';
+
+  h += '<div class="card">' +
+    '<div class="card-head"><h2>What to change</h2></div>' +
+    '<ul class="notes">' + a.notes.map(function(n){
+      return '<li class="note ' + (n.kind === "good" ? "is-good" : n.kind === "warn" ? "is-warn" : "") + '"><span class="note-dot"></span><span>' + n.html + '</span></li>';
+    }).join("") + '</ul>' +
+  '</div>';
+
+  if(a.tightened && a.tightened !== opts.text){
+    h += '<div class="card">' +
+      '<div class="card-head"><h2>The same answer, tightened</h2><div class="spacer"></div>' +
+        '<span class="tag ' + (pct >= 15 ? "tag-good" : "tag-plain") + '">' + saved + ' words removed · ' + pct + '% shorter</span></div>' +
+      '<p style="color:var(--ink-2);font-size:14.5px">A mechanical cut — every filler, hedge and piece of jargon removed and nothing else touched. Read it out loud. If it still says what you meant, those words were never carrying anything.</p>' +
+      '<div class="markup" id="tightBox">' + esc(a.tightened) + '</div>' +
+      '<div class="row"><button class="btn btn-sm" data-copy-tight>Copy it</button><button class="btn btn-sm" data-save-line>Keep this line</button><button class="btn btn-sm" data-reload-tight>Load it back into the box</button></div>' +
+    '</div>';
+  }
+  return h;
+}
+
+function wireReport(container, a, textareaEl, srcLabel){
+  var c = container.querySelector("[data-copy-tight]");
+  if(c) c.addEventListener("click", function(){ copyText(a.tightened, "Tightened version copied"); });
+  var s = container.querySelector("[data-save-line]");
+  if(s) s.addEventListener("click", function(){
+    S.bank.unshift({t:Date.now(), text:a.tightened, src:srcLabel});
+    if(S.bank.length > 60) S.bank.pop();
+    save(); toast("Kept — find it in Progress");
+  });
+  var r = container.querySelector("[data-reload-tight]");
+  if(r && textareaEl) r.addEventListener("click", function(){
+    textareaEl.value = a.tightened;
+    textareaEl.dispatchEvent(new Event("input"));
+    textareaEl.focus();
+    toast("Loaded — now cut it again by hand");
+  });
+}
+
+/* ============================================================
+   7. MODE 01 — SHARPEN
+   ============================================================ */
+
+var curPrompt = null, countdown = null, remaining = 0;
+
+function promptTarget(p){ return Math.round(p.secs / 60 * 140); }
+
+function setPrompt(p){
+  curPrompt = p;
+  $("promptText").textContent = p.q;
+  $("promptFramework").textContent = p.fw;
+  $("promptTarget").textContent = p.secs + " sec · about " + promptTarget(p) + " words";
+  $("promptTip").innerHTML = "<b>" + esc(p.fw) + ".</b> " + esc(FRAMEWORKS[p.fw] || "") + " " + esc(p.tip);
+  $("startTimer").textContent = "Start " + p.secs + " s timer";
+  $("report").hidden = true;
+  $("report").innerHTML = "";
+  $("drillCount").textContent = p.cat;
+  stopCountdown();
+}
+function nextPrompt(){
+  var cat = $("promptFilter").value;
+  var pool = cat === "all" ? PROMPTS : PROMPTS.filter(function(p){ return p.cat === cat; });
+  setPrompt(pick(pool, curPrompt));
+}
+function stopCountdown(){
+  clearInterval(countdown); countdown = null;
+  $("chipTimer").hidden = true;
+}
+function startCountdown(){
+  if(countdown){ stopCountdown(); $("startTimer").textContent = "Start " + curPrompt.secs + " s timer"; return; }
+  remaining = curPrompt.secs;
+  $("chipTimer").hidden = false;
+  $("chipTimer").classList.add("is-live");
+  $("chipTimerVal").textContent = fmtTime(remaining);
+  $("startTimer").textContent = "Stop timer";
+  countdown = setInterval(function(){
+    remaining--;
+    $("chipTimerVal").textContent = fmtTime(remaining);
+    if(remaining <= 0){
+      stopCountdown();
+      $("startTimer").textContent = "Start " + curPrompt.secs + " s timer";
+      toast("Time. Stop writing — that is the length it has to be.");
+    }
+  }, 1000);
+}
+function liveCount(){
+  var w = words($("draft").value).length;
+  $("liveCount").textContent = w + " word" + (w===1?"":"s") + " · " + fmtTime(w/140*60) + " spoken";
+}
+
+function runSharpen(){
+  var text = $("draft").value.trim();
+  if(!text){ toast("Write an answer first — even a bad one"); $("draft").focus(); return; }
+  var a = analyze(text, promptTarget(curPrompt));
+  var box = $("report");
+  box.hidden = false;
+  box.innerHTML = reportHTML(a, promptTarget(curPrompt), {text:text});
+  wireReport(box, a, $("draft"), curPrompt.q.slice(0,60));
+  bump(a.hits);
+  record("Sharpen", curPrompt.q, a.score, a.words);
+  box.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function initSharpen(){
+  var cats = ["all"].concat(PROMPTS.map(function(p){return p.cat;}).filter(function(v,i,arr){return arr.indexOf(v)===i;}));
+  $("promptFilter").innerHTML = cats.map(function(c){
+    return '<option value="' + esc(c) + '">' + (c === "all" ? "Every category" : esc(c)) + '</option>';
+  }).join("");
+  $("promptFilter").addEventListener("change", nextPrompt);
+  $("newPrompt").addEventListener("click", nextPrompt);
+  $("analyzeBtn").addEventListener("click", runSharpen);
+  $("clearDraft").addEventListener("click", function(){ $("draft").value = ""; liveCount(); $("report").hidden = true; });
+  $("draft").addEventListener("input", liveCount);
+  $("startTimer").addEventListener("click", startCountdown);
+  $("showModel").addEventListener("click", function(){
+    var box = $("report");
+    box.hidden = false;
+    var ma = analyze(curPrompt.model, promptTarget(curPrompt));
+    box.innerHTML = '<div class="card">' +
+      '<div class="card-head"><h2>One strong answer</h2><div class="spacer"></div><span class="tag tag-good">scores ' + ma.score + '/100</span></div>' +
+      '<p style="color:var(--ink-2);font-size:14.5px">Not the answer — <em>an</em> answer. Read it for shape, not wording: where the point sits, how fast the evidence arrives, where it stops.</p>' +
+      '<div class="markup">' + esc(curPrompt.model) + '</div>' +
+      '<div class="row"><span class="tag tag-plain">' + words(curPrompt.model).length + ' words</span><span class="tag tag-plain">' + fmtTime(words(curPrompt.model).length/140*60) + ' spoken</span><span class="tag">' + esc(curPrompt.fw) + '</span></div>' +
+    '</div>';
+    box.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  /* optional dictation, where the browser offers it */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(SR){
+    var btn = $("dictateBtn"), rec = null, on = false;
+    btn.hidden = false;
+    btn.addEventListener("click", function(){
+      if(on && rec){ rec.stop(); return; }
+      try{
+        rec = new SR();
+        rec.continuous = true; rec.interimResults = false; rec.lang = "en-GB";
+        var base = $("draft").value;
+        rec.onresult = function(e){
+          var add = "";
+          for(var i = e.resultIndex; i < e.results.length; i++){ add += e.results[i][0].transcript; }
+          $("draft").value = (base + " " + add).trim();
+          liveCount();
+        };
+        rec.onerror = function(){ toast("Dictation is not available — type your answer instead"); on = false; btn.textContent = "Dictate answer"; };
+        rec.onend = function(){ on = false; btn.textContent = "Dictate answer"; };
+        rec.start();
+        on = true; btn.textContent = "Stop dictating";
+        toast("Speak your answer — it will be transcribed with the fillers intact");
+      }catch(e){ toast("Dictation is not available — type your answer instead"); }
+    });
+  }
+  setPrompt(PROMPTS[Math.floor(Math.random()*PROMPTS.length)]);
+  liveCount();
+}
+
+/* ============================================================
+   8. MODE 02 — SPEAK UP
+   ============================================================ */
+
+function paintEntry(){
+  var shown = ENTRY_LINES.slice().sort(function(){ return Math.random()-0.5; }).slice(0,6);
+  $("entryList").innerHTML = shown.map(function(e){
+    return '<li class="item"><div><div class="item-title">“' + esc(e.l) + '”</div><div class="item-sub">' + esc(e.w) + '</div></div></li>';
+  }).join("");
+}
+function paintMeetings(){
+  var list = S.meetings.slice(0,12);
+  $("mtList").innerHTML = list.length ? list.map(function(m,i){
+    return '<li class="item"><div style="min-width:0"><div class="item-title">' + esc(m.name || "Meeting") + '</div>' +
+      '<div class="item-sub">' + new Date(m.d).toLocaleDateString(undefined,{day:"numeric",month:"short"}) + ' — ' + esc(m.note || "spoke up") + '</div></div>' +
+      '<div class="spacer"></div><button class="btn btn-ghost btn-sm" data-mt-del="' + i + '">Remove</button></li>';
+  }).join("") : '<li class="empty">Nothing logged yet. Log the next meeting you speak in — the count is the point.</li>';
+
+  Array.prototype.forEach.call($("mtList").querySelectorAll("[data-mt-del]"), function(b){
+    b.addEventListener("click", function(){
+      S.meetings.splice(parseInt(b.dataset.mtDel,10), 1); save(); paintMeetings();
+    });
+  });
+
+  var now = new Date(), month = 0;
+  S.meetings.forEach(function(m){
+    var d = new Date(m.d);
+    if(d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear()) month++;
+  });
+  $("mtMonthCount").textContent = month;
+
+  var weeks = [];
+  for(var i = 11; i >= 0; i--){
+    var start = new Date(); start.setDate(start.getDate() - i*7 - 6); start.setHours(0,0,0,0);
+    var end = new Date(); end.setDate(end.getDate() - i*7); end.setHours(23,59,59,999);
+    var n = S.meetings.filter(function(m){ return m.d >= start.getTime() && m.d <= end.getTime(); }).length;
+    weeks.push(n);
+  }
+  $("mtHeat").innerHTML = weeks.map(function(n){
+    var lv = n === 0 ? "" : n < 2 ? "l1" : n < 4 ? "l2" : "l3";
+    return '<i class="' + lv + '" title="' + n + ' contribution' + (n===1?"":"s") + ' that week"></i>';
+  }).join("");
+}
+function initMeetings(){
+  ["mtName","mtPoint","mtQuestion","mtWhen"].forEach(function(id){
+    if(S.prep[id]) $(id).value = S.prep[id];
+  });
+  $("mtSave").addEventListener("click", function(){
+    ["mtName","mtPoint","mtQuestion","mtWhen"].forEach(function(id){ S.prep[id] = $(id).value; });
+    save();
+    var pt = $("mtPoint").value.trim();
+    if(pt){
+      var a = analyze(pt, 45);
+      toast(a.score >= 80 ? "Saved. That point is tight — say it in the first ten minutes."
+        : "Saved. Run it through Sharpen first — it scored " + a.score + "/100.");
+    } else { toast("Prep card saved"); }
+  });
+  $("mtLog").addEventListener("click", function(){
+    var name = $("mtName").value.trim() || "Meeting";
+    var note = $("mtPoint").value.trim().slice(0,90) || "spoke up";
+    S.meetings.unshift({d:Date.now(), name:name, note:note});
+    if(S.meetings.length > 200) S.meetings.pop();
+    record("Speak Up", name, null, 0);
+    save(); paintMeetings();
+    toast("Logged. That is " + S.meetings.length + " on the record.");
+  });
+  $("entryShuffle").addEventListener("click", paintEntry);
+  $("meetingTactics").innerHTML = MEETING_TACTICS.map(function(t){
+    return '<div class="card"><div class="card-head"><h3>' + esc(t.t) + '</h3></div><p style="color:var(--ink-2);font-size:14.5px">' + esc(t.b) + '</p></div>';
+  }).join("");
+  paintEntry(); paintMeetings();
+}
+
+/* ============================================================
+   9. MODE 03 — SMALL TALK
+   ============================================================ */
+
+var curScenario = null;
+
+function setScenario(){
+  curScenario = pick(ST_SCENARIOS, curScenario);
+  $("stScenario").textContent = curScenario.s;
+  $("stContext").textContent = curScenario.c;
+  $("stFeedback").innerHTML = "";
+}
+function checkOpener(){
+  var t = $("stDraft").value.trim();
+  if(!t){ toast("Write the exact words you would say"); return; }
+  var a = analyze(t, 30);
+  var notes = [];
+  var isQ = /\?/.test(t);
+  var closed = /^\s*(do|did|are|is|was|were|have|has|can|could|would|will|should|any)\b/i.test(t) && isQ;
+  var openWord = /\b(how|what|why|where|who|which|tell me)\b/i.test(t);
+  var aboutThem = /\b(you|your|yours)\b/i.test(t);
+  var selfOnly = !aboutThem && /\b(i|me|my)\b/i.test(t);
+
+  if(isQ) notes.push({kind:"good", html:"<b>It ends with a question</b> — you have handed them the ball. Openers without one make the other person do the work of restarting."});
+  else notes.push({kind:"bad", html:"<b>No question</b> — a statement leaves them to find the next move. Add one, even a small one, and the conversation continues by default."});
+
+  if(closed && !openWord) notes.push({kind:"warn", html:"<b>Closed question</b> — this can be answered with yes or no, and often will be. Open it with <code>how</code>, <code>what</code> or <code>tell me</code> and you get a sentence back instead of a word."});
+  if(openWord) notes.push({kind:"good", html:"<b>Open question</b> — it invites a sentence rather than a yes. This is the single highest-yield change to how most people open."});
+  if(aboutThem) notes.push({kind:"good", html:"<b>It is about them</b> — people talk more freely about their own situation than about yours, and remember the conversation more warmly."});
+  if(selfOnly) notes.push({kind:"warn", html:"<b>All about you</b> — introduce yourself in one clause, then turn it outward. The rule of thumb is one sentence about you, then a question."});
+  if(a.words > 45) notes.push({kind:"bad", html:"<b>Too long for an opener</b> — " + a.words + " words. Openers work at fifteen to twenty-five. Anything longer is a speech, and it puts the other person on the back foot."});
+  else if(a.words < 25 && a.words > 3) notes.push({kind:"good", html:"<b>Good length</b> — " + a.words + " words. Short enough that it costs them nothing to answer."});
+  if(a.counts.apology) notes.push({kind:"bad", html:"<b>You opened by apologising</b> — it invites them to treat you as an intrusion. Drop it; nobody at an event minds being spoken to."});
+  if(a.counts.hedge) notes.push({kind:"warn", html:"<b>Hedged</b> — “" + esc(Object.keys(a.hits.hedge)[0]) + "” makes a friendly question sound like a request for permission."});
+  if(/weather|nice day|hot in here/i.test(t)) notes.push({kind:"warn", html:"<b>Weather opener</b> — it works as a starting pistol but has nowhere to go. Fine as your first four words; do not spend the whole exchange there."});
+
+  var good = notes.filter(function(n){return n.kind==="good";}).length;
+  var bad = notes.filter(function(n){return n.kind!=="good";}).length;
+  var verdict = good > bad ? {t:"This would work", c:"var(--good)"} : good === bad ? {t:"Halfway", c:"var(--warn)"} : {t:"Rework it", c:"var(--crit)"};
+
+  $("stFeedback").innerHTML =
+    '<hr class="hr" style="margin:6px 0"><div class="score-wrap"><div class="score-note">' +
+    '<b style="color:' + verdict.c + '">' + verdict.t + '</b><span>' + a.words + ' words · ' + fmtTime(a.spokenSec) + ' spoken</span></div></div>' +
+    '<ul class="notes" style="margin-top:12px">' + notes.map(function(n){
+      return '<li class="note ' + (n.kind==="good"?"is-good":n.kind==="warn"?"is-warn":"") + '"><span class="note-dot"></span><span>' + n.html + '</span></li>';
+    }).join("") + '</ul>';
+  record("Small Talk", curScenario.s.slice(0,60), null, a.words);
+}
+function initSmallTalk(){
+  $("stNew").addEventListener("click", setScenario);
+  $("stCheck").addEventListener("click", checkOpener);
+  $("stReveal").addEventListener("click", function(){
+    $("stFeedback").innerHTML = '<hr class="hr" style="margin:6px 0"><div class="eyebrow" style="margin-bottom:8px">Three that work here</div>' +
+      '<ul class="list">' + curScenario.good.map(function(g){
+        return '<li class="item"><div class="item-title" style="font-weight:500">“' + esc(g) + '”</div></li>';
+      }).join("") + '</ul>';
+  });
+  $("ladderList").innerHTML = LADDER.map(function(r,i){
+    return '<li><span class="ladder-n">' + (i+1) + '</span><span class="ladder-b"><b>' + esc(r.n) + '</b><span>' + esc(r.d) + '</span><em>“' + esc(r.ex) + '”</em></span></li>';
+  }).join("");
+  $("stTactics").innerHTML = ST_TACTICS.map(function(t){
+    return '<details class="disc"><summary>' + esc(t.t) + '</summary><div class="disc-body">' + esc(t.b) + '</div></details>';
+  }).join("");
+  $("storyAdd").addEventListener("click", function(){
+    var v = $("storyInput").value.trim();
+    if(!v) return;
+    S.stories.unshift(v); S.stories = S.stories.slice(0,12);
+    $("storyInput").value = ""; save(); paintStories();
+  });
+  $("storyInput").addEventListener("keydown", function(e){ if(e.key === "Enter") $("storyAdd").click(); });
+  setScenario(); paintStories();
+}
+function paintStories(){
+  $("storyCount").textContent = Math.min(5, S.stories.length);
+  $("storyList").innerHTML = S.stories.length ? S.stories.map(function(s,i){
+    return '<li class="item"><div class="item-title" style="font-weight:500">' + esc(s) + '</div><div class="spacer"></div><button class="btn btn-ghost btn-sm" data-story-del="' + i + '">Remove</button></li>';
+  }).join("") : '<li class="empty">Empty. Add five before your next event — the demo that failed, the trip that went wrong, the thing you were wrong about.</li>';
+  Array.prototype.forEach.call($("storyList").querySelectorAll("[data-story-del]"), function(b){
+    b.addEventListener("click", function(){ S.stories.splice(parseInt(b.dataset.storyDel,10),1); save(); paintStories(); });
+  });
+}
+
+/* ============================================================
+   10. MODE 04 — PERSUADE
+   ============================================================ */
+
+var curObj = null;
+
+function initPersuade(){
+  $("persuadeCards").innerHTML = PERSUADE_CARDS.map(function(c){
+    return '<div class="card"><div class="card-head"><h3>' + esc(c.t) + '</h3></div>' +
+      '<p style="color:var(--ink-2);font-size:14.5px">' + esc(c.b) + '</p>' +
+      '<div class="prompt" style="border-left-color:var(--flag);padding:12px 14px"><span class="eyebrow">Drill</span><span style="font-size:14.5px">' + esc(c.drill) + '</span></div></div>';
+  }).join("");
+
+  $("pvExample").addEventListener("click", function(){
+    $("pvWho").value = "My director, who is measured on the Q3 launch date";
+    $("pvCare").value = "Not missing the date, and not adding headcount";
+    $("pvAsk").value = "I want two engineers moved onto testing for three weeks.";
+    $("pvWiif").value = "It removes the single biggest risk to the Q3 date, without new hires.";
+    $("pvProof").value = "The last two releases each slipped nine days, and both times it was testing.";
+    $("pvNext").value = "Approve the move in Monday's staffing call";
+  });
+
+  $("pvBuild").addEventListener("click", function(){
+    var care = $("pvCare").value.trim(), ask = $("pvAsk").value.trim(),
+        wiif = $("pvWiif").value.trim(), proof = $("pvProof").value.trim(),
+        next = $("pvNext").value.trim(), who = $("pvWho").value.trim();
+    if(!ask){ toast("Write the ask first — one sentence"); $("pvAsk").focus(); return; }
+
+    var pitch = [
+      care ? "You have said the thing you cannot afford is " + care.replace(/\.$/,"") + "." : "",
+      proof ? proof.replace(/\.?$/,".") : "",
+      ask.replace(/\.?$/,"."),
+      wiif ? wiif.replace(/\.?$/,".") : "",
+      next ? "What I am asking for is this: " + next.replace(/\.$/,"") + "." : ""
+    ].filter(Boolean).join(" ");
+
+    var a = analyze(pitch, 120);
+    var checks = [
+      {ok: !!care, t:"Opens on their problem", f:"Nothing here names what they care about. Without it you are asking them to adopt your priorities."},
+      {ok: /\d/.test(proof), t:"Carries a number", f:"No figure in the evidence. One measurement outperforms a paragraph of description."},
+      {ok: ask.split(/\s+/).length <= 25, t:"The ask is one sentence", f:"The ask runs long. If it cannot be said in a breath, they will not repeat it to anyone else — and they will have to."},
+      {ok: !!wiif, t:"Answers 'why should I care'", f:"No benefit stated for them. Every unstated benefit gets assumed to be zero."},
+      {ok: !!next, t:"Names a next step", f:"No next step. 'Think about it' is where good asks go to die."},
+      {ok: !(a.counts.hedge || a.counts.apology), t:"No hedging", f:"There is hedging in here. It tells them you are not sure you deserve this."}
+    ];
+
+    $("pvOut").innerHTML =
+      '<hr class="hr"><div class="eyebrow" style="margin:14px 0 8px">Assembled pitch — ' + words(pitch).length + ' words · ' + fmtTime(words(pitch).length/140*60) + ' spoken</div>' +
+      '<div class="markup">' + renderMarkup(pitch, a.ranges) + '</div>' +
+      '<div class="row" style="margin-top:12px"><button class="btn btn-sm" id="pvCopy">Copy the pitch</button><button class="btn btn-sm" id="pvKeep">Keep this line</button>' +
+      (who ? '<span class="tag tag-plain">Written for: ' + esc(who) + '</span>' : '') + '</div>' +
+      '<ul class="notes" style="margin-top:16px">' + checks.map(function(c){
+        return '<li class="note ' + (c.ok ? "is-good" : "") + '"><span class="note-dot"></span><span>' + (c.ok ? "<b>" + esc(c.t) + "</b>" : "<b>Missing: " + esc(c.t.toLowerCase()) + "</b> — " + esc(c.f)) + '</span></li>';
+      }).join("") + '</ul>';
+
+    $("pvCopy").addEventListener("click", function(){ copyText(pitch, "Pitch copied"); });
+    $("pvKeep").addEventListener("click", function(){
+      S.bank.unshift({t:Date.now(), text:pitch, src:"Ask builder"}); save(); toast("Kept — find it in Progress");
+    });
+    record("Persuade", "Ask: " + ask.slice(0,50), a.score, words(pitch).length);
+  });
+
+  function setObj(){
+    curObj = pick(OBJECTIONS, curObj);
+    $("objText").textContent = "“" + curObj.o + "”";
+    $("objOut").innerHTML = "";
+  }
+  $("objNew").addEventListener("click", setObj);
+  $("objCheck").addEventListener("click", function(){
+    var t = $("objDraft").value.trim();
+    if(!t){ toast("Write your response first"); return; }
+    var a = analyze(t, 90);
+    var extra = [];
+    if(/^\s*(but|no,|actually|well,)/i.test(t)) extra.push({kind:"bad", html:"<b>Opens against them</b> — starting with “but” or “actually” tells the other person you were not listening. Acknowledge first, then turn."});
+    if(/\b(fair|understood|good point|i hear|that is fair|agree)\b/i.test(t)) extra.push({kind:"good", html:"<b>Acknowledges before answering</b> — this is what stops an objection becoming a position. People defend positions and drop concerns."});
+    if(/\?/.test(t)) extra.push({kind:"good", html:"<b>Ends by handing it back</b> — a question keeps it a conversation instead of a duel."});
+    a.notes = extra.concat(a.notes);
+    var box = $("objOut");
+    box.innerHTML = reportHTML(a, 90, {text:t});
+    wireReport(box, a, $("objDraft"), "Objection: " + curObj.o.slice(0,40));
+    record("Persuade", "Objection: " + curObj.o.slice(0,40), a.score, a.words);
+  });
+  $("objReveal").addEventListener("click", function(){
+    $("objOut").innerHTML = '<hr class="hr" style="margin:6px 0"><div class="eyebrow" style="margin-bottom:8px">One strong response</div><div class="markup">' + esc(curObj.a) + '</div>';
+  });
+  setObj();
+}
+
+/* ============================================================
+   11. MODE 05 — PRESENT
+   ============================================================ */
+
+var rhTimer = null, rhSec = 0, rhAudio = null, rhMetroTimer = null;
+
+function initPresent(){
+  $("presentCards").innerHTML = PRESENT_CARDS.map(function(c){
+    return '<div class="card"><div class="card-head"><h3>' + esc(c.t) + '</h3></div>' +
+      '<p style="color:var(--ink-2);font-size:14.5px">' + esc(c.b) + '</p>' +
+      (c.drill ? '<div class="prompt" style="border-left-color:var(--flag);padding:12px 14px"><span class="eyebrow">Drill</span><span style="font-size:14.5px">' + esc(c.drill) + '</span></div>' : '') + '</div>';
+  }).join("");
+
+  var TK = ["tkTopic","tkAud","tkThesis","tkP1","tkP2","tkP3","tkAsk"];
+  TK.forEach(function(id){
+    if(S.prep[id]) $(id).value = S.prep[id];
+    $(id).addEventListener("input", function(){ S.prep[id] = $(id).value; save(); });
+  });
+  $("tkClear").addEventListener("click", function(){
+    TK.forEach(function(id){ $(id).value = ""; delete S.prep[id]; });
+    save(); $("tkOut").innerHTML = "";
+  });
+
+  $("tkBuild").addEventListener("click", function(){
+    var thesis = $("tkThesis").value.trim();
+    if(!thesis){ toast("Write the one sentence they should repeat"); $("tkThesis").focus(); return; }
+    var pts = [$("tkP1").value.trim(), $("tkP2").value.trim(), $("tkP3").value.trim()].filter(Boolean);
+    var ask = $("tkAsk").value.trim(), aud = $("tkAud").value.trim();
+    var a = analyze(thesis, 30);
+
+    var rows = [
+      {n:"Cold open", w:20, b:"Your sharpest line — the number, the claim, or thirty seconds of story. No thanks, no agenda slide.", body:thesis},
+      {n:"The frame", w:30, b:"Why this, why them, why now. One sentence." + (aud ? " Your audience: " + aud + " — start where they already are." : ""), body:""},
+      {n:"Signpost", w:15, b:"“There are three things.” Naming the structure buys you the audience's patience for all three.", body:pts.length ? "Three things: " + pts.map(function(p,i){ return (i+1) + ") " + p.split(/[.,]/)[0]; }).join("; ") : ""}
+    ];
+    pts.forEach(function(p,i){
+      rows.push({n:"Point " + (i+1), w:null, b:"Claim, then the evidence, then the consequence. Slow down on the claim.", body:p});
+    });
+    rows.push({n:"Callback", w:20, b:"Return to the opening line. Repetition at the end is what makes it repeatable tomorrow.", body:thesis});
+    rows.push({n:"The ask", w:15, b:"Two sentences, memorised word for word, so you finish on your terms.", body:ask});
+
+    var total = words([thesis, pts.join(" "), ask].join(" ")).length;
+    $("tkOut").innerHTML =
+      '<hr class="hr"><div class="eyebrow" style="margin:14px 0 8px">Outline · roughly ' + fmtTime(total/140*60) + ' of written material</div>' +
+      '<ol class="ladder">' + rows.map(function(r,i){
+        return '<li><span class="ladder-n">' + (i+1) + '</span><span class="ladder-b"><b>' + esc(r.n) + '</b>' +
+          (r.body ? '<span style="color:var(--ink)">' + esc(r.body) + '</span>' : '<span class="empty">— not written yet</span>') +
+          '<em>' + esc(r.b) + '</em></span></li>';
+      }).join("") + '</ol>' +
+      '<ul class="notes" style="margin-top:16px">' +
+        (words(thesis).length > 25 ? '<li class="note"><span class="note-dot"></span><span><b>Your thesis is ' + words(thesis).length + ' words</b> — too long to be repeated by anyone. Get it under twenty or it does not travel.</span></li>' : '<li class="note is-good"><span class="note-dot"></span><span><b>Repeatable thesis</b> — ' + words(thesis).length + ' words. Short enough that someone can say it to a colleague tomorrow.</span></li>') +
+        (pts.length < 3 ? '<li class="note is-warn"><span class="note-dot"></span><span><b>' + pts.length + ' of 3 points written</b> — three is the number an audience holds. Two feels thin, four gets forgotten.</span></li>' : '<li class="note is-good"><span class="note-dot"></span><span><b>Three points</b> — the right number, and you have all three.</span></li>') +
+        (ask ? '<li class="note is-good"><span class="note-dot"></span><span><b>You end on an ask</b> — most talks stop rather than end.</span></li>' : '<li class="note"><span class="note-dot"></span><span><b>No closing ask</b> — decide what you want the room to do, or the applause is all you get.</span></li>') +
+        (a.counts.hedge ? '<li class="note"><span class="note-dot"></span><span><b>Hedging in the thesis</b> — the one sentence they repeat cannot contain “' + esc(Object.keys(a.hits.hedge)[0]) + '”.</span></li>' : '') +
+      '</ul>' +
+      '<div class="row" style="margin-top:12px"><button class="btn btn-sm" id="tkCopy">Copy the outline</button></div>';
+
+    $("tkCopy").addEventListener("click", function(){
+      var txt = rows.map(function(r,i){ return (i+1) + ". " + r.n.toUpperCase() + "\n" + (r.body || "[ ]") + "\n"; }).join("\n");
+      copyText(txt, "Outline copied");
+    });
+    record("Present", "Talk: " + ($("tkTopic").value.trim() || thesis).slice(0,50), null, total);
+  });
+
+  /* rehearsal clock */
+  function rhPaint(){
+    var target = parseInt($("rhTarget").value,10) * 60;
+    $("rhFace").textContent = fmtTime(rhSec).padStart(5,"0");
+    $("rhFace").classList.toggle("is-low", rhSec > target);
+  }
+  function rhTargetPaint(){
+    var mins = parseInt($("rhTarget").value,10);
+    $("rhTargetLbl").textContent = mins + " min";
+    $("rhWords").textContent = mins * 140;
+    rhPaint();
+  }
+  $("rhTarget").addEventListener("input", rhTargetPaint);
+  $("rhStart").addEventListener("click", function(){
+    if(rhTimer){
+      clearInterval(rhTimer); rhTimer = null; stopMetro();
+      $("rhStart").textContent = "Resume";
+      $("chipTimer").hidden = true;
+      var target = parseInt($("rhTarget").value,10) * 60;
+      var over = rhSec - target;
+      toast(Math.abs(over) < 20 ? "On time — " + fmtTime(rhSec) + " against " + fmtTime(target)
+        : over > 0 ? "Over by " + fmtTime(over) + ". Cut a point, do not talk faster."
+        : "Under by " + fmtTime(-over) + ". You have room for one more piece of evidence.");
+      if(rhSec > 20) record("Present", "Rehearsal run", null, Math.round(rhSec/60*140));
+      return;
+    }
+    rhTimer = setInterval(function(){
+      rhSec++; rhPaint();
+      $("chipTimer").hidden = false;
+      $("chipTimer").classList.remove("is-live");
+      $("chipTimerVal").textContent = fmtTime(rhSec);
+    }, 1000);
+    $("rhStart").textContent = "Pause";
+    if($("rhMetro").checked) startMetro();
+  });
+  $("rhReset").addEventListener("click", function(){
+    clearInterval(rhTimer); rhTimer = null; rhSec = 0; stopMetro();
+    $("rhStart").textContent = "Start"; $("chipTimer").hidden = true; rhPaint();
+  });
+  $("rhMetro").addEventListener("change", function(){
+    if($("rhMetro").checked && rhTimer) startMetro(); else stopMetro();
+  });
+  function startMetro(){
+    stopMetro();
+    var beat = 60000/110;
+    rhMetroTimer = setInterval(function(){
+      $("rhPulse").classList.add("on");
+      setTimeout(function(){ $("rhPulse").classList.remove("on"); }, 90);
+      try{
+        if(!rhAudio) rhAudio = new (window.AudioContext || window.webkitAudioContext)();
+        var o = rhAudio.createOscillator(), g = rhAudio.createGain();
+        o.frequency.value = 880; g.gain.value = 0.04;
+        o.connect(g); g.connect(rhAudio.destination);
+        o.start(); g.gain.exponentialRampToValueAtTime(0.0001, rhAudio.currentTime + 0.06);
+        o.stop(rhAudio.currentTime + 0.07);
+      }catch(e){}
+    }, beat);
+  }
+  function stopMetro(){ clearInterval(rhMetroTimer); rhMetroTimer = null; $("rhPulse").classList.remove("on"); }
+
+  var dvIdx = 0;
+  function paintDrill(){
+    var d = DELIVERY_DRILLS[dvIdx % DELIVERY_DRILLS.length];
+    $("dvBody").innerHTML = '<div class="prompt"><div class="prompt-q">' + esc(d.t) + '</div>' +
+      '<div class="prompt-meta"><span class="tag tag-plain">' + esc(d.m) + '</span></div>' +
+      '<p style="color:var(--ink-2);font-size:14.5px">' + esc(d.b) + '</p></div>' +
+      '<div class="row" style="margin-top:12px"><button class="btn btn-sm" id="dvDone">I did this one</button></div>';
+    $("dvDone").addEventListener("click", function(){
+      record("Present", "Drill: " + d.t, null, 0);
+      toast("Logged. Repetition is the whole mechanism.");
+      dvIdx++; paintDrill();
+    });
+  }
+  $("dvNew").addEventListener("click", function(){ dvIdx++; paintDrill(); });
+  rhTargetPaint(); paintDrill();
+}
+
+/* ============================================================
+   12. MODE 06 — CONNECT
+   ============================================================ */
+
+function daysSince(iso){
+  if(!iso) return null;
+  var d = new Date(iso + "T00:00:00");
+  if(isNaN(d)) return null;
+  return Math.floor((Date.now() - d.getTime()) / 86400000);
+}
+function paintPeople(){
+  $("pplCount").textContent = S.people.length;
+  $("pplList").innerHTML = S.people.length ? S.people.map(function(p,i){
+    var ds = daysSince(p.last);
+    var tag = ds == null ? '<span class="tag tag-plain">no date</span>'
+      : ds > 90 ? '<span class="tag tag-flag">' + ds + ' days — overdue</span>'
+      : ds > 45 ? '<span class="tag tag-warn">' + ds + ' days</span>'
+      : '<span class="tag tag-good">' + ds + ' days</span>';
+    return '<li class="item"><div style="min-width:0">' +
+      '<div class="item-title">' + esc(p.name) + ' ' + tag + '</div>' +
+      '<div class="item-sub">' + esc(p.detail || "—") + '</div>' +
+      (p.thread ? '<div class="item-sub" style="color:var(--accent)">Pick up: ' + esc(p.thread) + '</div>' : '') +
+      '</div><div class="spacer"></div>' +
+      '<button class="btn btn-ghost btn-sm" data-ppl-touch="' + i + '">Spoke today</button>' +
+      '<button class="btn btn-ghost btn-sm" data-ppl-del="' + i + '">Remove</button></li>';
+  }).join("") : '<li class="empty">Nobody yet. Add the three people you most want to stay in contact with, and one specific thing about each.</li>';
+
+  Array.prototype.forEach.call($("pplList").querySelectorAll("[data-ppl-del]"), function(b){
+    b.addEventListener("click", function(){ S.people.splice(parseInt(b.dataset.pplDel,10),1); save(); paintPeople(); });
+  });
+  Array.prototype.forEach.call($("pplList").querySelectorAll("[data-ppl-touch]"), function(b){
+    b.addEventListener("click", function(){
+      var p = S.people[parseInt(b.dataset.pplTouch,10)];
+      p.last = today(); save(); paintPeople();
+      record("Connect", "Contact: " + p.name, null, 0);
+      toast("Logged. Write down anything new they told you.");
+    });
+  });
+}
+function initConnect(){
+  $("pplAdd").addEventListener("click", function(){
+    var name = $("pplName").value.trim();
+    if(!name){ toast("A name, at least"); $("pplName").focus(); return; }
+    S.people.unshift({name:name, detail:$("pplDetail").value.trim(), last:$("pplLast").value, thread:$("pplThread").value.trim()});
+    ["pplName","pplDetail","pplLast","pplThread"].forEach(function(id){ $(id).value = ""; });
+    save(); paintPeople(); toast("Added");
+  });
+  var dq = null;
+  function setDQ(){
+    dq = pick(DEEP_QUESTIONS, dq);
+    $("dqText").textContent = "“" + dq.q + "”";
+    $("dqWhy").textContent = dq.w;
+  }
+  $("dqNew").addEventListener("click", setDQ);
+  $("connectTactics").innerHTML = CONNECT_TACTICS.map(function(t){
+    return '<details class="disc"><summary>' + esc(t.t) + '</summary><div class="disc-body">' + esc(t.b) + '</div></details>';
+  }).join("");
+  setDQ(); paintPeople();
+}
+
+/* ============================================================
+   13. MODE 07 — PROGRESS
+   ============================================================ */
+
+function paintProgress(){
+  var scored = S.history.filter(function(h){ return h.score != null; });
+  var avg = scored.length ? Math.round(scored.reduce(function(s,h){ return s+h.score; },0) / scored.length) : 0;
+  var last5 = scored.slice(-5);
+  var recent = last5.length ? Math.round(last5.reduce(function(s,h){ return s+h.score; },0) / last5.length) : 0;
+  var trend = scored.length >= 6 ? recent - Math.round(scored.slice(0,-5).reduce(function(s,h){return s+h.score;},0) / Math.max(1, scored.length-5)) : 0;
+
+  function m(v,l,cls){ return '<div class="metric ' + (cls||"") + '"><span class="metric-v">' + v + '</span><span class="metric-l">' + l + '</span></div>'; }
+  $("prMetrics").innerHTML =
+    m(S.reps, "drills done") +
+    m(streak() + "d", "current streak", streak() > 0 ? "is-good" : "") +
+    m(S.days.length, "days practised") +
+    m(scored.length ? avg : "—", "average clarity") +
+    m(scored.length >= 6 ? (trend >= 0 ? "+" + trend : trend) : "—", "recent trend", trend > 0 ? "is-good" : trend < 0 ? "is-flag" : "") +
+    m(S.meetings.length, "times spoken up");
+
+  /* sparkline */
+  var pts = scored.slice(-40).map(function(h){ return h.score; });
+  if(pts.length >= 3){
+    $("prChartEmpty").hidden = true;
+    var W = 520, H = 140, pad = 8;
+    var step = (W - pad*2) / (pts.length - 1);
+    var xy = pts.map(function(v,i){ return [pad + i*step, H - pad - (v/100)*(H - pad*2)]; });
+    var line = xy.map(function(p,i){ return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+    var area = line + " L" + xy[xy.length-1][0].toFixed(1) + " " + (H-pad) + " L" + pad + " " + (H-pad) + " Z";
+    var last = xy[xy.length-1];
+    $("prChart").innerHTML =
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="150" preserveAspectRatio="none" role="img" aria-label="Clarity score across your last ' + pts.length + ' markups">' +
+        '<line x1="' + pad + '" y1="' + (H - pad - 0.8*(H-pad*2)) + '" x2="' + (W-pad) + '" y2="' + (H - pad - 0.8*(H-pad*2)) + '" stroke="var(--rule)" stroke-dasharray="3 4"/>' +
+        '<path d="' + area + '" fill="var(--accent-soft)" opacity="0.55"/>' +
+        '<path d="' + line + '" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' +
+        '<circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="4" fill="var(--accent)"/>' +
+      '</svg>' +
+      '<div class="row" style="justify-content:space-between;color:var(--ink-3);font-size:12px"><span>' + pts.length + ' markups</span><span class="mono">latest ' + pts[pts.length-1] + '/100 · dashed line is 80</span></div>';
+  } else {
+    $("prChart").innerHTML = "";
+    $("prChartEmpty").hidden = false;
+  }
+
+  var cr = Object.keys(S.crutches).sort(function(a,b){ return S.crutches[b]-S.crutches[a]; }).slice(0,8);
+  $("prCrutches").innerHTML = cr.length ? cr.map(function(t){
+    var n = S.crutches[t], max = S.crutches[cr[0]];
+    return '<li class="item" style="flex-direction:column;gap:6px;align-items:stretch">' +
+      '<div class="row" style="justify-content:space-between"><span class="item-title mono">' + esc(t) + '</span><span class="mono" style="font-size:13px;color:var(--ink-3)">' + n + '</span></div>' +
+      '<div class="bar is-flag"><i style="width:' + Math.round(n/max*100) + '%"></i></div></li>';
+  }).join("") : '<li class="empty">Nothing yet. Run a few markups in Sharpen and your personal crutches surface here.</li>';
+
+  $("prBank").innerHTML = S.bank.length ? S.bank.slice(0,20).map(function(b,i){
+    return '<li class="item"><div style="min-width:0"><div class="item-title" style="font-weight:400">' + esc(b.text) + '</div>' +
+      '<div class="item-sub">' + esc(b.src || "saved") + ' · ' + new Date(b.t).toLocaleDateString(undefined,{day:"numeric",month:"short"}) + '</div></div>' +
+      '<div class="spacer"></div><button class="btn btn-ghost btn-sm" data-bank-del="' + i + '">Remove</button></li>';
+  }).join("") : '<li class="empty">Nothing kept yet. When a tightened version reads better than what you wrote, keep it.</li>';
+  Array.prototype.forEach.call($("prBank").querySelectorAll("[data-bank-del]"), function(b){
+    b.addEventListener("click", function(){ S.bank.splice(parseInt(b.dataset.bankDel,10),1); save(); paintProgress(); });
+  });
+
+  $("prHistory").innerHTML = S.history.length ? S.history.slice(-25).reverse().map(function(h){
+    return '<li class="item"><div style="min-width:0"><div class="item-title" style="font-weight:500">' + esc(h.label || h.mode) + '</div>' +
+      '<div class="item-sub">' + esc(h.mode) + ' · ' + new Date(h.d).toLocaleDateString(undefined,{day:"numeric",month:"short"}) + (h.words ? ' · ' + h.words + ' words' : '') + '</div></div>' +
+      '<div class="spacer"></div>' + (h.score != null ? '<span class="tag ' + (h.score>=80?"tag-good":h.score>=60?"tag-plain":"tag-flag") + '">' + h.score + '</span>' : '') + '</li>';
+  }).join("") : '<li class="empty">No history yet. Everything you do in the other modes lands here.</li>';
+}
+
+function initProgress(){
+  $("prExport").addEventListener("click", function(){
+    copyText(JSON.stringify(S, null, 2), "Your data is on the clipboard — paste it somewhere safe");
+  });
+  $("prReset").addEventListener("click", function(){
+    if(!window.confirm("Delete all your practice history, people, stories and saved lines? This cannot be undone.")) return;
+    S = {days:[], reps:0, history:[], crutches:{}, bank:[], meetings:[], prep:{}, stories:[], people:[], theme:S.theme};
+    save(); paintChips(); paintProgress(); paintPeople(); paintStories(); paintMeetings();
+    toast("Cleared. Clean slate.");
+  });
+}
+
+/* ============================================================
+   14. THEME + BOOT
+   ============================================================ */
+
+function initTheme(){
+  if(S.theme) document.documentElement.setAttribute("data-theme", S.theme);
+  $("themeBtn").addEventListener("click", function(){
+    var cur = document.documentElement.getAttribute("data-theme");
+    var sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var next = cur ? (cur === "dark" ? "light" : "dark") : (sysDark ? "light" : "dark");
+    document.documentElement.setAttribute("data-theme", next);
+    S.theme = next; save();
+  });
+}
+
+function boot(){
+  load();
+  buildRail();
+  initTheme();
+  initSharpen();
+  initMeetings();
+  initSmallTalk();
+  initPersuade();
+  initPresent();
+  initConnect();
+  initProgress();
+  paintChips();
+  var last = "sharpen";
+  try{ last = localStorage.getItem(KEY + ".view") || "sharpen"; }catch(e){}
+  go(MODES.some(function(m){ return m.id === last; }) ? last : "sharpen");
+}
+
+if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+else boot();
+
+})();
+</script>
+</body>
+</html>
